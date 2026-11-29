@@ -199,6 +199,8 @@ Finish with the Builder Report in the format given in section 2 of the doc. In "
 
 ### P2 — Political ads on the Editing page
 
+> **Status: done, merged to main 2026-11-29.** Six Counsel Media spots (El-Sayed ×2, Osborn ×2, Government That Works PAC supporting Colom, Auchincloss Yes on 9) on unlisted Vimeo; `ProjectVideo` vimeo variant gained an optional `hash`, passed as `h=` by `vimeoEmbedUrl(id, hash)`. Healthcare Access is credited to the PAC because its disclaimer says it isn't authorized by any candidate.
+
 **Model:** Sonnet 5.5 · **Effort:** medium · **New session:** yes · **Branch:** `site/p2-political-ads` · **Requires:** P1 merged to main; section 4 intake filled in (paste it under the prompt)
 
 ```
@@ -269,7 +271,7 @@ Finish with the Builder Report (format in section 2 of the doc). Include before/
 
 ### P4 — Technical SEO & AI search
 
-**Model:** Sonnet 5.5 · **Effort:** medium · **New session:** yes · **Branch:** `site/p4-seo` · **Requires:** P3 merged; production domain; same social links as P3
+**Model:** Sonnet 5.5 · **Effort:** medium · **New session:** yes · **Branch:** `site/p4-seo` · **Requires:** P2 and P3 merged (both done 2026-11-29)
 
 ```
 You are a builder on a freelance storyboard artist / animator / video editor's portfolio site (Next.js 15 App Router, pnpm) in d:\Coding\storyboard-portfolio. Read docs/site-audit-and-plan.md sections 1C, 2 and 3 (the SEO title/description table is the source of truth). Do not edit the doc. Pages are server components rendering client sections (from P1), and project data is in lib/projects.ts.
@@ -277,14 +279,14 @@ You are a builder on a freelance storyboard artist / animator / video editor's p
 GOAL: Make every page indexable, previewable when shared, and unambiguous to search engines and AI answer engines about who he is, what he does and where.
 
 PRODUCTION URL: https://willsamatis.com
-SOCIAL / PROFILE URLS (for sameAs): <paste>
+SOCIAL / PROFILE URLS (for sameAs): already in lib/site.ts `site.socials` (LinkedIn, Vimeo, Behance). Use those; don't add others.
 
 WORK (branch site/p4-seo from main):
-1. lib/site.ts: siteUrl (from NEXT_PUBLIC_SITE_URL, falling back to the production URL above), name, umbrella job title, locality "Boston, MA", sameAs URLs, email. Use it everywhere below.
+1. lib/site.ts already exists (from P3) with name, tagline, email, location and socials. Extend it rather than duplicating: add siteUrl (from NEXT_PUBLIC_SITE_URL, falling back to the production URL above) and anything else below needs. Use it everywhere below.
 2. Metadata: in app/layout.tsx set metadataBase, a title template ("%s · Will Samatis"), a default description, and openGraph/twitter defaults. Export per-page metadata from each page.tsx using the table in section 3, with alternates.canonical for each.
 3. Social preview images: app/opengraph-image.tsx (next/og) for the site default, plus per-page OG images for /storyboards, /animation and /editing built from a strong existing thumbnail with the page title overlaid. 1200x630.
 4. app/sitemap.ts (all public routes, lastModified) and app/robots.ts (allow all, including AI crawlers such as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended; disallow /api/; point to the sitemap).
-5. JSON-LD (server-rendered <script type="application/ld+json">): on / a Person (name, jobTitle list: Storyboard Artist, Motion Graphics Designer, Animator, Video Editor; address Boston MA US; url; email; sameAs; knowsAbout) and a ProfessionalService (areaServed: Boston / New England / remote, provider = the Person). On /animation and /editing, an ItemList of VideoObject entries for every Vimeo-hosted project (name, description, thumbnailUrl as an absolute URL, embedUrl, uploadDate and duration from lib/projects.ts as ISO 8601 (vimeoUploadDate is stored verbatim as "YYYY-MM-DD HH:mm:ss" with no timezone; convert to "YYYY-MM-DDTHH:mm:ss-05:00" or date-only; durationSeconds → "PT#M#S"); skip fields you don't have rather than inventing them). Validate the output with a JSON parse in a quick script and include one sample block in your report.
+5. JSON-LD (server-rendered <script type="application/ld+json">): on / a Person (name, jobTitle list: Storyboard Artist, Motion Graphics Designer, Animator, Video Editor; address Boston MA US; url; email; sameAs; knowsAbout) and a ProfessionalService (areaServed: Boston / New England / remote, provider = the Person). On /animation and /editing, an ItemList of VideoObject entries for every Vimeo-hosted project (name, description, thumbnailUrl as an absolute URL, embedUrl (build it with vimeoEmbedUrl(id, hash) so unlisted videos, such as the six political ads, keep their h= hash), uploadDate and duration from lib/projects.ts as ISO 8601 (vimeoUploadDate is stored verbatim as "YYYY-MM-DD HH:mm:ss" with no timezone; convert to "YYYY-MM-DDTHH:mm:ss-05:00" or date-only; durationSeconds → "PT#M#S"); skip fields you don't have rather than inventing them). Compose each description from the project's title, client, roles and description fields only; for political ads keep the client exactly as stored (Healthcare Access is credited to Government That Works PAC, not the candidate). Validate the output with a JSON parse in a quick script and include one sample block in your report.
 6. On-page semantics: exactly one H1 per page; section headers are H2s (P1 did this); render card titles as H3 (pass `asChild` or an `as` prop to CardTitle; no visual change); descriptive alt text for every image generated from data ("Red Bull Boston's Got Wings storyboard panels by Will Samatis", not just a title); every iframe has a title.
 7. Favicon/app icons: generate app/icon.png (and apple-icon.png) from public/logo.svg.
 8. public/llms.txt: a short plain-text summary (who, disciplines, location, notable clients from section 3's approved list, page URLs, contact). Low cost and harmless; don't overclaim its effect in your report.
@@ -327,7 +329,9 @@ Finish with the Builder Report (format in section 2 of the doc), plus a before/a
 
 ## 6. Owner tasks (no builder needed)
 
-- [ ] Fill in section 4 (political ads) and decide on naming candidates.
+- [x] Fill in section 4 (political ads) and decide on naming candidates (done in P2).
+- [ ] Rename the six political videos on Vimeo (they show filenames such as "AES-Prayer" in the player), e.g. "Prayer – Abdul El-Sayed for U.S. Senate (2026)".
+- [ ] Move the political master files (public/videos/AES-*, Osborn-*, Colom-*, JA-*) and Political-video-edits.txt out of the repo folder.
 - [x] Clients for the five blank projects (done in P3; Microsoft kept, American Tower added to the strip).
 - [x] Approve section 3 copy and fill the [brackets] (done in P3).
 - [ ] Check RESEND_API_KEY is set in Vercel → Settings → Environment Variables, then send a test through the live form.
