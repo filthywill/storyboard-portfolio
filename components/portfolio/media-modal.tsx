@@ -194,7 +194,7 @@ function MediaModalInner({ project, onClose }: { project: Project; onClose: () =
                 />
               ) : (
                 <iframe
-                  src={vimeoEmbedUrl(project.video.id)}
+                  src={vimeoEmbedUrl(project.video.id, project.video.hash)}
                   className="w-full h-full"
                   allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"

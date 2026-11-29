@@ -10,7 +10,8 @@
 export type Discipline = "storyboards" | "animation" | "editing" | "social"
 
 export type ProjectVideo =
-  | { provider: "vimeo"; id: string }
+  /** `hash`: privacy hash of an unlisted video (vimeo.com/<id>/<hash>), sent as the embed's `h` parameter. */
+  | { provider: "vimeo"; id: string; hash?: string }
   | { provider: "file"; src: string }
 
 export type Project = {
@@ -582,7 +583,6 @@ export const projects: Project[] = [
 
   // ───────────────────────────── Political (Editing page) ─────────────────────────────
   // 2026 midterm spots cut for Counsel Media. Owner-supplied intake: candidate, title, race.
-  // TODO(owner): add `video: { provider: "vimeo", id }`, vimeoUploadDate and durationSeconds once uploaded.
   {
     slug: "political-prayer",
     title: "Prayer",
@@ -596,6 +596,8 @@ export const projects: Project[] = [
     thumbnail: "/portfolio/thumbs/political-prayer.jpg",
     alt: "Still from 'Prayer', a 2026 Abdul El-Sayed US Senate ad",
     previewVideo: "/videos/political-prayer-preview.mp4",
+    video: { provider: "vimeo", id: "1251088142", hash: "97b4b1834b" },
+    vimeoUploadDate: "2026-11-29 15:28:46",
     durationSeconds: 30,
   },
   {
@@ -611,6 +613,8 @@ export const projects: Project[] = [
     thumbnail: "/portfolio/thumbs/political-pants-on-fire.jpg",
     alt: "Still from 'Pants On Fire', a 2026 Abdul El-Sayed US Senate ad",
     previewVideo: "/videos/political-pants-on-fire-preview.mp4",
+    video: { provider: "vimeo", id: "1251088143", hash: "1e3f7cd3fd" },
+    vimeoUploadDate: "2026-11-29 15:28:46",
     durationSeconds: 15,
   },
   {
@@ -626,6 +630,8 @@ export const projects: Project[] = [
     thumbnail: "/portfolio/thumbs/political-ai.jpg",
     alt: "Still from 'AI', a 2026 Dan Osborn US Senate ad",
     previewVideo: "/videos/political-ai-preview.mp4",
+    video: { provider: "vimeo", id: "1251088157", hash: "ae01b97da2" },
+    vimeoUploadDate: "2026-11-29 15:28:49",
     durationSeconds: 15,
   },
   {
@@ -641,6 +647,8 @@ export const projects: Project[] = [
     thumbnail: "/portfolio/thumbs/political-dads.jpg",
     alt: "Still from 'Dads', a 2026 Dan Osborn US Senate ad",
     previewVideo: "/videos/political-dads-preview.mp4",
+    video: { provider: "vimeo", id: "1251088156", hash: "c5eaf8677b" },
+    vimeoUploadDate: "2026-11-29 15:28:49",
     durationSeconds: 30,
   },
   {
@@ -656,6 +664,8 @@ export const projects: Project[] = [
     thumbnail: "/portfolio/thumbs/political-healthcare-access.jpg",
     alt: "Still from 'Healthcare Access', a 2026 Government That Works PAC ad supporting Scott Colom for US Senate",
     previewVideo: "/videos/political-healthcare-access-preview.mp4",
+    video: { provider: "vimeo", id: "1251088141", hash: "eacfd9cde0" },
+    vimeoUploadDate: "2026-11-29 15:28:46",
     durationSeconds: 30,
   },
   {
@@ -673,6 +683,8 @@ export const projects: Project[] = [
     // Keep the lower-third super in frame on the 2:1 mobile crop.
     thumbnailPosition: "center bottom",
     previewVideo: "/videos/political-yes-on-9-preview.mp4",
+    video: { provider: "vimeo", id: "1251088145", hash: "1297179003" },
+    vimeoUploadDate: "2026-11-29 15:28:46",
     durationSeconds: 30,
   },
 
@@ -894,6 +906,8 @@ export function getProjects(slugs: string[]): Project[] {
   return slugs.map(getProject)
 }
 
-export function vimeoEmbedUrl(id: string): string {
-  return `https://player.vimeo.com/video/${id}?badge=0&autopause=0&player_id=0&app_id=58479`
+/** `hash` is the privacy hash of an unlisted video; without it the embed refuses to play. */
+export function vimeoEmbedUrl(id: string, hash?: string): string {
+  const h = hash ? `h=${hash}&` : ""
+  return `https://player.vimeo.com/video/${id}?${h}badge=0&autopause=0&player_id=0&app_id=58479`
 }
