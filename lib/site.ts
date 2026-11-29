@@ -34,6 +34,7 @@ export const selectedClients = [
   "Diebold Nixdorf",
   "Cancer Research Institute",
   "Microsoft",
+  "American Tower",
 ] as const
 
 /** "How I work" lines. Turnaround claims were deliberately left out at the owner's request. */
