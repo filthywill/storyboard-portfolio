@@ -54,14 +54,13 @@ export default function AboutPage() {
                 <p>
                   I&apos;m a storyboard artist, animator and video editor based in Boston, with 15+ years in film,
                   animation and commercial production. I&apos;ve drawn boards for Red Bull, Reebok and Subway, created
-                  motion graphics and visual effects for Under Armour, Microsoft, KIND and SolidWorks, and edited
-                  corporate and documentary films for Converse and Midrex.
+                  motion graphics and visual effects for Under Armour, Microsoft and KIND, and edited a wide range of
+                  corporate, documentary and political videos.
                 </p>
                 <p>
-                  Because I cover the whole pipeline, from storyboards and animatics through animation to the final
-                  edit, your project can stay with one person from first sketch to delivery. I work directly with
-                  agencies, in-house brand teams, production companies and campaigns: on-site in New England, remote
-                  anywhere.
+                  With the ability to cover the whole pipeline, from storyboards and animatics through animation to
+                  the final edit, I&apos;m available to manage any or all stages of a project. I work directly with
+                  agencies, in-house brand teams, studios and production companies.
                 </p>
               </div>
 
