@@ -145,6 +145,7 @@ export function ProjectCard({
             width={400}
             height={300}
             className={s.image}
+            style={project.thumbnailPosition ? { objectPosition: project.thumbnailPosition } : undefined}
             priority={priority}
             loading={priority ? "eager" : "lazy"}
             quality={85}

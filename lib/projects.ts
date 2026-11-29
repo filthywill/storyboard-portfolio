@@ -31,6 +31,8 @@ export type Project = {
   /** Card image. A .mp4 path is rendered as a paused first frame (social cards). */
   thumbnail: string
   alt: string
+  /** CSS object-position for the card image, when the default center crop cuts off faces or key text. */
+  thumbnailPosition?: string
   /** Muted loop that plays while the card is hovered. */
   previewVideo?: string
   /** If present, the modal plays this instead of showing `images`. */
@@ -663,6 +665,8 @@ export const projects: Project[] = [
     description: "Massachusetts Ballot Question 9",
     thumbnail: "/portfolio/thumbs/political-yes-on-9.jpg",
     alt: "Yes On 9",
+    // Keep the lower-third super in frame on the 2:1 mobile crop.
+    thumbnailPosition: "center bottom",
     previewVideo: "/videos/political-yes-on-9-preview.mp4",
   },
 
