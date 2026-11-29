@@ -4,6 +4,10 @@ import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { ContactSection } from "@/components/contact/contact-section"
 import { site } from "@/lib/site"
+import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata: Metadata = pageMetadata("/about")
 
 export default function AboutPage() {
   return (
@@ -62,7 +66,7 @@ export default function AboutPage() {
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <h4 className="font-medium">Technical Skills</h4>
+                    <h2 className="font-medium">Technical Skills</h2>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Illustration & Concept Art</li>
                       <li>• 2D & 3D Animation</li>
@@ -71,7 +75,7 @@ export default function AboutPage() {
                     </ul>
                   </div>
                   <div className="space-y-2">
-                    <h4 className="font-medium">Industry Knowledge</h4>
+                    <h2 className="font-medium">Industry Knowledge</h2>
                     <ul className="text-sm text-muted-foreground space-y-1">
                       <li>• Film & Animation production</li>
                       <li>• Online marketing</li>

@@ -9,6 +9,11 @@ import { BLUR_DATA_URL } from "@/components/portfolio/blur"
 import { getProject } from "@/lib/projects"
 import { howIWork, selectedClients, site } from "@/lib/site"
 import { HomeHero } from "./home-hero"
+import type { Metadata } from "next"
+import { homeJsonLd, pageMetadata } from "@/lib/seo"
+import { JsonLd } from "@/components/json-ld"
+
+export const metadata: Metadata = pageMetadata("/")
 
 const disciplines = [
   {
@@ -39,6 +44,7 @@ const PANEL = "bg-muted/80 rounded-3xl border border-muted/30"
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={homeJsonLd()} />
       <SiteHeader />
 
       {/* Hero */}

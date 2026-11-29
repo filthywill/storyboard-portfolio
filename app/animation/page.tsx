@@ -2,10 +2,16 @@ import { Badge } from "@/components/ui/badge"
 import { SiteHeader } from "@/components/site-header"
 import { ClosingCta } from "@/components/closing-cta"
 import { AnimationProjects } from "./animation-projects"
+import type { Metadata } from "next"
+import { pageMetadata, videoListJsonLd } from "@/lib/seo"
+import { JsonLd } from "@/components/json-ld"
+
+export const metadata: Metadata = pageMetadata("/animation")
 
 export default function AnimationPage() {
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={videoListJsonLd("animation")} />
       <SiteHeader />
 
       {/* Hero Section */}

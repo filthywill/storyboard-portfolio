@@ -31,6 +31,7 @@ export type Project = {
   category?: string
   /** Card image. A .mp4 path is rendered as a paused first frame (social cards). */
   thumbnail: string
+  /** Image alt text. If it's just the title, projectImageAlt() builds a descriptive one from the data. */
   alt: string
   /** CSS object-position for the card image, when the default center crop cuts off faces or key text. */
   thumbnailPosition?: string
@@ -59,7 +60,7 @@ export const projects: Project[] = [
     category: "Film",
     description: "",
     thumbnail: "/portfolio/BGW_panels_final_web.jpg",
-    alt: "Red Bull - BGW",
+    alt: "Red Bull Boston's Got Wings storyboard panels by Will Samatis",
     images: ["/portfolio/BGW_panels_final_web.jpg"],
     hoverText: "Red Bull's \"Boston's Got Wings\" campaign with Rajon Rondo",
   },
@@ -904,6 +905,24 @@ export function getProject(slug: string): Project {
 
 export function getProjects(slugs: string[]): Project[] {
   return slugs.map(getProject)
+}
+
+const ROLE_PHRASE: Partial<Record<Discipline, string>> = { editing: "edited", social: "edited" }
+
+/**
+ * Descriptive alt text for a project's images, e.g. "Still from Innovation, motion graphics for
+ * The Andover Companies by Will Samatis". A hand-written `alt` (anything other than the title) wins.
+ */
+export function projectImageAlt(p: Project): string {
+  if (p.alt && p.alt !== p.title) return p.alt
+  const name = p.title.replace(/ - /g, " ")
+  if (p.discipline === "storyboards") {
+    // "Reebok Boxing storyboard panels by …": skip "for <client>" when the title already names them.
+    const forClient = p.client && !name.startsWith(p.client) ? ` for ${p.client}` : ""
+    return `${name} storyboard panels${forClient} by Will Samatis`
+  }
+  const what = ROLE_PHRASE[p.discipline] ?? p.roles.join(" and ").toLowerCase()
+  return `Still from ${name}, ${what}${p.client ? ` for ${p.client}` : ""} by Will Samatis`
 }
 
 /** `hash` is the privacy hash of an unlisted video; without it the embed refuses to play. */

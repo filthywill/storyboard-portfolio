@@ -4,7 +4,7 @@ import type React from "react"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
 import Image from "next/image"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
-import { vimeoEmbedUrl, type Project } from "@/lib/projects"
+import { projectImageAlt, vimeoEmbedUrl, type Project } from "@/lib/projects"
 import { BLUR_DATA_URL } from "./blur"
 
 /** Minimum swipe distance in px. */
@@ -206,7 +206,7 @@ function MediaModalInner({ project, onClose }: { project: Project; onClose: () =
             <>
               <Image
                 src={images[index]}
-                alt={`${project.title} - Page ${index + 1}`}
+                alt={`${projectImageAlt(project)}, page ${index + 1} of ${images.length}`}
                 fill
                 className="object-contain"
                 onClick={(e) => e.stopPropagation()}

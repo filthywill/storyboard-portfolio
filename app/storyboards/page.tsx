@@ -3,6 +3,10 @@ import StoryboardSlideshow from "@/components/storyboard-slideshow"
 import { SiteHeader } from "@/components/site-header"
 import { ClosingCta } from "@/components/closing-cta"
 import { StoryboardProjects } from "./storyboard-projects"
+import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata: Metadata = pageMetadata("/storyboards")
 
 export default function StoryboardsPage() {
   return (

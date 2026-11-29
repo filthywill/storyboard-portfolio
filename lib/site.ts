@@ -21,6 +21,67 @@ export const site = {
 
 export const mailto = `mailto:${site.email}`
 
+/**
+ * Canonical origin, no trailing slash. Set NEXT_PUBLIC_SITE_URL to override (e.g. a staging domain);
+ * otherwise canonicals, OG URLs, the sitemap and JSON-LD all point at production.
+ */
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://willsamatis.com").replace(/\/+$/, "")
+
+/** Absolute URL for a site path ("/editing" → "https://willsamatis.com/editing"). */
+export function absoluteUrl(path = "/"): string {
+  return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`
+}
+
+/** Structured-data facts (JSON-LD on the home page). Keep in step with the copy deck. */
+export const jobTitles = ["Storyboard Artist", "Motion Graphics Designer", "Animator", "Video Editor"] as const
+export const address = { locality: "Boston", region: "MA", country: "US" } as const
+export const knowsAbout = [
+  "Storyboarding",
+  "Animatics",
+  "Concept art",
+  "Motion graphics",
+  "2D animation",
+  "3D animation",
+  "Logo animation",
+  "Visual effects",
+  "Video editing",
+  "Documentary editing",
+  "Political ad editing",
+] as const
+
+/**
+ * Per-page <title> and meta description (copy deck section 3, "SEO titles / descriptions").
+ * Titles are used as-is (they already end in the name), bypassing the layout's "%s · Will Samatis" template.
+ */
+export const pageSeo = {
+  "/": {
+    title: "Will Samatis: Storyboard Artist & Animator, Boston",
+    description:
+      "Boston storyboard artist, motion designer and video editor. Boards, animation and edits for Red Bull, Reebok, Subway and agencies across New England.",
+  },
+  "/storyboards": {
+    title: "Storyboard Artist in Boston · Will Samatis",
+    description:
+      "Commercial, film and animation storyboards by Will Samatis, including boards for Red Bull, Reebok and Subway. Available for agencies and productions.",
+  },
+  "/animation": {
+    title: "Motion Graphics & Animation · Will Samatis",
+    description:
+      "2D/3D animation, motion graphics, logo animation and VFX for brands like Under Armour, KIND and SolidWorks. Boston-based motion designer.",
+  },
+  "/editing": {
+    title: "Video Editor in Boston · Will Samatis",
+    description:
+      "Documentary, corporate, advertising, social and political ad editing. Boston video editor cutting for pace, clarity and message.",
+  },
+  "/about": {
+    title: "About & Contact · Will Samatis",
+    description:
+      "Background, skills and contact details for Boston storyboard artist, animator and editor Will Samatis.",
+  },
+} as const
+export type SeoPath = keyof typeof pageSeo
+
 /** Text-only "Selected clients" strip (owner-confirmed; logos only if rights are cleared). */
 export const selectedClients = [
   "Red Bull",

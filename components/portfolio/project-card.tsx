@@ -5,7 +5,7 @@ import Image from "next/image"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
-import type { CardStyle, Project } from "@/lib/projects"
+import { projectImageAlt, type CardStyle, type Project } from "@/lib/projects"
 import { BLUR_DATA_URL } from "./blur"
 
 type StyleDef = {
@@ -141,7 +141,7 @@ export function ProjectCard({
         ) : (
           <Image
             src={project.thumbnail}
-            alt={project.alt}
+            alt={projectImageAlt(project)}
             width={400}
             height={300}
             className={s.image}
@@ -161,7 +161,7 @@ export function ProjectCard({
             <Badge variant="secondary">{project.category}</Badge>
           </div>
         )}
-        <CardTitle className={cn("group-hover:text-primary transition-colors", s.title)}>{project.title}</CardTitle>
+        <CardTitle as="h3" className={cn("group-hover:text-primary transition-colors", s.title)}>{project.title}</CardTitle>
         {caption && <p className={s.meta}>{caption}</p>}
         {s.description !== undefined && (
           <CardDescription className={s.description || undefined}>{project.hoverText || project.description}</CardDescription>

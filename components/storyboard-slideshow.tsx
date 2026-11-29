@@ -127,7 +127,7 @@ export default function StoryboardSlideshow() {
           }}
         >
           <Image
-            src={image.src || "/placeholder.svg"}
+            src={image.src}
             alt={image.alt}
             fill
             className={`object-cover transition-transform ease-linear ${

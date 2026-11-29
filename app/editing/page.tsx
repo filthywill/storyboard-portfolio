@@ -2,10 +2,16 @@ import { Badge } from "@/components/ui/badge"
 import { SiteHeader } from "@/components/site-header"
 import { ClosingCta } from "@/components/closing-cta"
 import { EditingProjects } from "./editing-projects"
+import type { Metadata } from "next"
+import { pageMetadata, videoListJsonLd } from "@/lib/seo"
+import { JsonLd } from "@/components/json-ld"
+
+export const metadata: Metadata = pageMetadata("/editing")
 
 export default function EditingPage() {
   return (
     <div className="min-h-screen bg-background">
+      <JsonLd data={videoListJsonLd("editing")} />
       <SiteHeader />
 
       {/* Hero Section */}
