@@ -6,7 +6,7 @@ export const contentType = "image/png"
 
 export default function Image() {
   return renderOgImage({
-    image: "/portfolio/thumbs/reel.jpg",
+    image: "/portfolio/thumbs/reel-poster.jpg",
     title: "About Will Samatis",
     kicker: "Storyboard Artist · Animator · Video Editor",
   })
