@@ -25,9 +25,9 @@ export const mailto = `mailto:${site.email}`
  * Canonical origin, no trailing slash. Set NEXT_PUBLIC_SITE_URL to override (e.g. a staging domain);
  * otherwise canonicals, OG URLs, the sitemap and JSON-LD all point at production.
  */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://willsamatis.com").replace(/\/+$/, "")
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.samatis.com").replace(/\/+$/, "")
 
-/** Absolute URL for a site path ("/editing" → "https://willsamatis.com/editing"). */
+/** Absolute URL for a site path ("/editing" → "https://www.samatis.com/editing"). */
 export function absoluteUrl(path = "/"): string {
   return `${siteUrl}${path.startsWith("/") ? path : `/${path}`}`
 }
