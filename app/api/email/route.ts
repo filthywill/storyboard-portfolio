@@ -1,14 +1,13 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { Resend } from "resend"
 import * as z from "zod"
-
-const resend = new Resend(process.env.RESEND_API_KEY)
+import { projectTypes, site } from "@/lib/site"
 
 const sendEmailSchema = z.object({
-  firstName: z.string().trim().min(1, "First name is required.").max(100),
-  lastName: z.string().trim().min(1, "Last name is required.").max(100),
-  email: z.string().trim().email().max(254),
-  projectType: z.string().trim().min(1, "Project type is required.").max(100),
+  name: z.string().trim().min(1, "Name is required.").max(200),
+  email: z.string().trim().email("Enter a valid email address.").max(254),
+  projectType: z.enum(projectTypes, { message: "Choose a project type." }),
+  timeline: z.string().trim().max(200).optional(),
   details: z.string().trim().min(1, "Project details are required.").max(5000),
   /** Honeypot: hidden from people, filled in by bots. Must be empty. */
   website: z.string().max(500).optional(),
@@ -34,37 +33,48 @@ export async function POST(request: NextRequest) {
   const parsed = sendEmailSchema.safeParse(body)
   if (!parsed.success) {
     return NextResponse.json(
-      { message: "Validation error", errors: parsed.error.flatten().fieldErrors },
+      { message: "Please check the form and try again.", errors: parsed.error.flatten().fieldErrors },
       { status: 400 },
     )
   }
 
-  const { firstName, lastName, email, projectType, details, website } = parsed.data
+  const { name, email, projectType, timeline, details, website } = parsed.data
   if (website) {
     // Honeypot tripped: reject without saying why.
     return NextResponse.json({ message: "Invalid request." }, { status: 400 })
   }
 
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) {
+    console.error("RESEND_API_KEY is not set; cannot send contact email.")
+    return NextResponse.json(
+      { message: `Sorry, the form isn't working right now. Please email ${site.email} instead.` },
+      { status: 500 },
+    )
+  }
+
   const e = {
-    firstName: escapeHtml(firstName),
-    lastName: escapeHtml(lastName),
+    name: escapeHtml(name),
     email: escapeHtml(email),
     projectType: escapeHtml(projectType),
+    timeline: timeline ? escapeHtml(timeline) : "Not given",
     details: escapeHtml(details).replace(/\r?\n/g, "<br>"),
   }
 
   try {
+    const resend = new Resend(apiKey)
     const { error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>", // This will be the sender address seen by the recipient.
-      to: ["wsamatis@gmail.com"],
+      to: [site.email],
       // Subject is plain text; strip line breaks so it can't be used for header injection.
-      subject: `New Project Inquiry from ${firstName} ${lastName}`.replace(/[\r\n]+/g, " "),
+      subject: `New ${projectType} inquiry from ${name}`.replace(/[\r\n]+/g, " "),
       replyTo: email,
       html: `
         <h1>New Project Inquiry</h1>
-        <p><strong>Name:</strong> ${e.firstName} ${e.lastName}</p>
+        <p><strong>Name:</strong> ${e.name}</p>
         <p><strong>Email:</strong> ${e.email}</p>
-        <p><strong>Project Type:</strong> ${e.projectType}</p>
+        <p><strong>Project type:</strong> ${e.projectType}</p>
+        <p><strong>Timeline:</strong> ${e.timeline}</p>
         <p><strong>Details:</strong></p>
         <p>${e.details}</p>
       `,
@@ -74,6 +84,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ message: "Email sent successfully!" }, { status: 200 })
   } catch (error) {
     console.error("Error sending email:", error)
-    return NextResponse.json({ message: "Sorry, your message could not be sent. Please try again later." }, { status: 500 })
+    return NextResponse.json(
+      { message: `Sorry, your message could not be sent. Please email ${site.email} instead.` },
+      { status: 500 },
+    )
   }
 }
