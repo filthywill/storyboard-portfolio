@@ -17,7 +17,7 @@ const pages = [
 export function GET() {
   const body = `# ${site.name}
 
-> ${site.name} is a storyboard artist, motion graphics designer, animator and video editor based in ${site.location}, with 15+ years in film, animation and commercial production. He works directly with agencies, in-house brand teams, production companies and campaigns: on-site in New England, remote anywhere.
+> ${site.name} is a storyboard artist, motion graphics designer, animator and video editor based in ${site.location}, with 15+ years in film, animation and commercial production, working directly with agencies, in-house brand teams, production companies and campaigns: on-site in New England, remote anywhere.
 
 ## Disciplines
 
