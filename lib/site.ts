@@ -7,7 +7,7 @@
 export const site = {
   name: "Will Samatis",
   /** Umbrella line: use it wherever the site introduces him. */
-  tagline: "Storyboard Artist, Animator & Video Editor, Boston",
+  tagline: "Storyboard Artist, Animator & Video Editor",
   email: "wsamatis@gmail.com",
   location: "Boston, MA",
   /** Owner-confirmed reply time used in the closing CTA and the form's success message. */
@@ -85,17 +85,13 @@ export type SeoPath = keyof typeof pageSeo
 /** Text-only "Selected clients" strip (owner-confirmed; logos only if rights are cleared). */
 export const selectedClients = [
   "Red Bull",
+  "Microsoft",
   "Reebok",
-  "Subway",
   "Under Armour",
+  "Subway",
   "Converse",
   "KIND",
   "SolidWorks",
-  "Northeastern University",
-  "Diebold Nixdorf",
-  "Cancer Research Institute",
-  "Microsoft",
-  "American Tower",
 ] as const
 
 /** "How I work" lines. Turnaround claims were deliberately left out at the owner's request. */

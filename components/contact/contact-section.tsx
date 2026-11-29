@@ -16,7 +16,7 @@ export function ContactSection({ className }: { className?: string }) {
             <h2 id="contact-heading">
               <SectionHeaderBadge>Contact</SectionHeaderBadge>
             </h2>
-            <p className="text-lg md:text-xl max-w-2xl mx-auto text-balance">
+            <p className="text-base md:text-lg text-muted-foreground text-pretty">
               <CtaSentence />
             </p>
           </div>

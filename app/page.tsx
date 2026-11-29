@@ -60,8 +60,9 @@ export default function HomePage() {
               </h1>
               <p className="text-base md:text-lg text-muted-foreground">
                 I&apos;m Will Samatis, a Boston-based storyboard artist, motion designer and video editor. I&apos;ve
-                drawn boards for Red Bull, Reebok and Subway, and animated and cut work for brands, agencies and
-                campaigns across New England and beyond.
+                drawn boards for Red Bull, Reebok, Subway and other global brands, as well as independent films and
+                TV series. I&apos;ve also animated and cut a wide range of work for agencies, companies and campaigns
+                across the country.
               </p>
             </div>
           </HomeHero>

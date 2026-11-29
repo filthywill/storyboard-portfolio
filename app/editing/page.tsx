@@ -29,7 +29,7 @@ export default function EditingPage() {
               Telling stories through <span className="font-semibold">film</span>.
             </p>
             <p className="text-md md:text-md text-muted-foreground max-w-2xl" style={{ lineHeight: '1.3' }}>
-            My editing approach focuses on clarity and intent, designed to tell stories that land their message effectively. I've cut a wide range of work — from documentaries and promotional content to performance-driven ads and political spots for the 2026 midterms — shaping raw footage with an emphasis on pacing, structure, and flow.
+            My editing approach focuses on clarity and intent, designed to tell stories that land their message effectively. I've cut a wide range of work, from documentaries and promotional content to performance-driven ads and political spots for the 2026 midterms. I shape raw footage with an emphasis on pacing, structure and flow.
             </p>
           </div>
         </div>
