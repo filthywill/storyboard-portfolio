@@ -1,10 +1,4 @@
-"use client"
-
-import type React from "react"
-
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
 
 import { SiteHeader } from "@/components/site-header"
@@ -88,6 +82,7 @@ export default function AboutPage() {
                   className="w-full h-full"
                   allow="autoplay; fullscreen; picture-in-picture"
                   allowFullScreen
+                  title="Will Samatis animation reel"
                 />
               </div>
             </div>
