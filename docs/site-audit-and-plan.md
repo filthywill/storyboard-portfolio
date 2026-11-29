@@ -202,23 +202,29 @@ Finish with the Builder Report in the format given in section 2 of the doc. In "
 **Model:** Sonnet 5.5 · **Effort:** medium · **New session:** yes · **Branch:** `site/p2-political-ads` · **Requires:** P1 merged to main; section 4 intake filled in (paste it under the prompt)
 
 ```
-You are a builder on a freelance artist's portfolio site (Next.js 15, Tailwind, shadcn/ui, pnpm) in d:\Coding\storyboard-portfolio. Read docs/site-audit-and-plan.md sections 2 and 4. Do not edit that doc. Project data lives in lib/projects.ts and renders through components/portfolio/* (built in phase P1). Read those first and follow their conventions exactly.
+You are a builder on a freelance artist's portfolio site (Next.js 15 App Router, React 19, Tailwind, shadcn/ui, pnpm) in d:\Coding\storyboard-portfolio. A director session planned this work; read docs/site-audit-and-plan.md sections 2 and 4 before starting. Do not edit that doc.
 
-GOAL: Add a "Political & Advocacy" section to /editing showcasing the political ads listed in the INTAKE below (2026 midterm campaigns).
+CONTEXT FROM P1 (already on main): every project lives in lib/projects.ts (typed `Project`, plus `sections` = ordered slug lists per page with a `grid` variant and `card` style). Cards, sections and the modal are in components/portfolio/ (project-card.tsx, project-section.tsx, media-modal.tsx, grid-variants.ts). The Editing page is app/editing/page.tsx (server component: hero) + app/editing/editing-projects.tsx (client: renders sections.editing.*). Read all of these first and follow their conventions exactly; do not restructure them.
+
+GOAL: Add a "Political & Advocacy" section to /editing showcasing the 2026 midterm political ads in the INTAKE below.
 
 WORK:
 1. Create branch site/p2-political-ads from main.
-2. Add each ad to lib/projects.ts using the intake fields: title, client (candidate/committee label exactly as given; do not add names the intake doesn't give), roles, year 2026, agency if given, description, video (Vimeo id, or a YouTube embed if that's what's provided; extend the video type and MediaModal to support YouTube via youtube-nocookie.com embeds only if needed).
-3. Thumbnails and hover previews: if a local source file path is given, use ffmpeg (installed) to make (a) a 1280px-wide JPG thumbnail from a representative frame and (b) a muted, looping hover preview matching the existing previews in public/videos/ (check their resolution, codec, bitrate and length with ffprobe first and match them; target ≤ 2 MB). If no source file is given, use the Vimeo oEmbed thumbnail as P1 did and skip the hover preview. Vertical (9:16) or square ads: keep the card aspect ratio and use object-cover with a sensible focal point; confirm it looks right.
-4. Place the section directly after the Editing hero (before Documentary) unless the intake says otherwise. Grid: choose the existing ProjectSection variant that fits the number of ads with no orphan card at 375/768/1280px.
-5. Add one sentence to the Editing hero paragraph mentioning political campaign work, e.g. "…to performance-driven ads and political spots for the 2026 midterms." Keep the rest of the hero copy unchanged.
+2. Data: add each ad to `projects` in lib/projects.ts with discipline "editing", category "Political", year 2026, and title / client / roles / agency / description exactly as the intake gives them. `client` is the candidate or committee label as written in the intake; never add a name, party, race or result the intake doesn't state. Slugs: "political-<short-kebab-title>".
+3. Video: Vimeo links → { provider: "vimeo", id }. Also fetch https://vimeo.com/api/oembed.json?url=https://vimeo.com/<id>&width=1280 and store vimeoUploadDate (verbatim) and durationSeconds, as P1 did. If an ad is only on YouTube, add a { provider: "youtube"; id: string } variant to ProjectVideo and render it in MediaModal as an iframe from https://www.youtube-nocookie.com/embed/<id> with a title; only do this if the intake actually contains a YouTube link.
+4. Thumbnails → public/portfolio/thumbs/<slug>.jpg. If the intake gives a local source file, use ffmpeg (installed) to grab a representative frame (not black, not a title card or disclaimer), 1280px wide, JPG ≤ 150 KB. Otherwise download the Vimeo oEmbed thumbnail_url (YouTube: https://i.ytimg.com/vi/<id>/maxresdefault.jpg, falling back to hqdefault.jpg).
+5. Hover previews → public/videos/<slug>-preview.mp4, only when a local source file is given. Match the existing previews (e.g. public/videos/colonial-preview.mp4 is H.264, 640x360, ~5.7s, ~2.6 Mbps, no audio): pick a strong ~5–6s stretch that avoids the "paid for by" disclaimer, strip audio, add +faststart, keep each file ≤ 2 MB. Verify one with ffprobe. If there's no local source, leave previewVideo unset.
+6. Vertical (9:16) or square ads: keep the card aspect ratio (object-cover). If the default center crop cuts off faces or key text, add an optional `thumbnailPosition` field (e.g. "center 30%") to Project and apply it as object-position in ProjectCard. Check the result by eye.
+7. Section: add `political` to sections.editing in lib/projects.ts with id "political", title "Political & Advocacy", card "editing", and the grid variant that fits the ad count with no awkward orphan at 375/768/1280px: 2 ads → "pair", 3 → "trio", 4 → "quad". For 5 or more, choose the cleanest existing variant and explain the choice in your report; don't invent a new variant unless none works. Render it in editing-projects.tsx directly after the hero (before Documentary) unless the intake says otherwise; match Documentary's spacing.
+8. Hero copy: change only the phrase "from documentaries to promotional content and performance-driven ads" to "from documentaries and promotional content to performance-driven ads and political spots for the 2026 midterms". No other copy changes (P3 owns copy).
+9. If an intake field you need is missing or ambiguous, ask the owner in this session rather than guess.
 
 INTAKE:
-<paste the filled-in section 4 table here>
+<paste the filled-in section 4 decisions and table here>
 
-DONE WHEN: pnpm build and npx tsc --noEmit pass; the new section renders correctly at 375/768/1280px; each card opens its video in the modal; hover previews play on desktop; new media files are reasonably sized (report each file's size). Commit on site/p2-political-ads; do not push or merge.
+DONE WHEN: pnpm build and npx tsc --noEmit pass; the new section renders correctly at 375, 768 and 1280px in light and dark mode (screenshot with Playwright/system Chrome as P1 did, with Vimeo/YouTube blocked for repeatability); every new card is keyboard-reachable and opens its video in the modal; hover previews play on desktop; the existing sections are unchanged (compare against a before screenshot of /editing). Commit on site/p2-political-ads; do not push, merge, or touch main.
 
-Finish with the Builder Report (format in section 2 of the doc), including a table of each ad with its thumbnail and preview file sizes.
+Finish with the Builder Report (format in section 2 of the doc). Add a table of each ad: slug, video provider/id, thumbnail size (KB), preview size (KB or "none"), duration. Put the screenshot paths in the report.
 ```
 
 ### P3 — Positioning & conversion
@@ -236,7 +242,7 @@ WORK (branch site/p3-positioning from main):
 3. Contact: one reusable ContactSection component used on Home and About. It has a mailto link, a "copy email" button, and a short form (name, email, project type select: Storyboards / Animation & Motion / Editing / Political / Other, timeline, details) posting to the existing /api/email route, including the honeypot field P1 added. Show success and error states with the existing sonner toaster. Keep the phone number only if the deck keeps it.
 4. Closing CTA block (deck text) at the bottom of Storyboards, Animation and Editing, linking to /about#contact.
 5. Page heroes: apply the deck's H1 for each page and keep the current slogan as the sub-line. Change the header so the logo links to / and "Contact" stays visible on mobile without opening the menu (e.g. a small button).
-6. Captions: show each project's client and role(s) under the title on cards. On Storyboards, show hoverText as a visible caption under the card (keep the tooltip on desktop if you like) so mobile users can read it.
+6. Captions: show each project's client and role(s) under the title on cards (data is in lib/projects.ts; leave `client` blank where it's blank, and don't invent one). On Storyboards, show hoverText as a visible caption under the card and remove the tooltips entirely (this also fixes a tooltip popping open when focus returns to a card after the modal closes).
 7. Footer: nav links, email, and social links (OWNER LINKS below), plus the copyright line.
 
 OWNER LINKS: <paste LinkedIn / Vimeo / Instagram / Behance URLs>
@@ -263,8 +269,8 @@ WORK (branch site/p4-seo from main):
 2. Metadata: in app/layout.tsx set metadataBase, a title template ("%s · Will Samatis"), a default description, and openGraph/twitter defaults. Export per-page metadata from each page.tsx using the table in section 3, with alternates.canonical for each.
 3. Social preview images: app/opengraph-image.tsx (next/og) for the site default, plus per-page OG images for /storyboards, /animation and /editing built from a strong existing thumbnail with the page title overlaid. 1200x630.
 4. app/sitemap.ts (all public routes, lastModified) and app/robots.ts (allow all, including AI crawlers such as GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended; disallow /api/; point to the sitemap).
-5. JSON-LD (server-rendered <script type="application/ld+json">): on / a Person (name, jobTitle list: Storyboard Artist, Motion Graphics Designer, Animator, Video Editor; address Boston MA US; url; email; sameAs; knowsAbout) and a ProfessionalService (areaServed: Boston / New England / remote, provider = the Person). On /animation and /editing, an ItemList of VideoObject entries for every Vimeo-hosted project (name, description, thumbnailUrl as an absolute URL, embedUrl, uploadDate and duration from lib/projects.ts as ISO 8601; skip fields you don't have rather than inventing them). Validate the output with a JSON parse in a quick script and include one sample block in your report.
-6. On-page semantics: exactly one H1 per page; section headers are H2s (check P1 did this); descriptive alt text for every image generated from data ("Red Bull Boston's Got Wings storyboard panels by Will Samatis", not just a title); every iframe has a title.
+5. JSON-LD (server-rendered <script type="application/ld+json">): on / a Person (name, jobTitle list: Storyboard Artist, Motion Graphics Designer, Animator, Video Editor; address Boston MA US; url; email; sameAs; knowsAbout) and a ProfessionalService (areaServed: Boston / New England / remote, provider = the Person). On /animation and /editing, an ItemList of VideoObject entries for every Vimeo-hosted project (name, description, thumbnailUrl as an absolute URL, embedUrl, uploadDate and duration from lib/projects.ts as ISO 8601 (vimeoUploadDate is stored verbatim as "YYYY-MM-DD HH:mm:ss" with no timezone; convert to "YYYY-MM-DDTHH:mm:ss-05:00" or date-only; durationSeconds → "PT#M#S"); skip fields you don't have rather than inventing them). Validate the output with a JSON parse in a quick script and include one sample block in your report.
+6. On-page semantics: exactly one H1 per page; section headers are H2s (P1 did this); render card titles as H3 (pass `asChild` or an `as` prop to CardTitle; no visual change); descriptive alt text for every image generated from data ("Red Bull Boston's Got Wings storyboard panels by Will Samatis", not just a title); every iframe has a title.
 7. Favicon/app icons: generate app/icon.png (and apple-icon.png) from public/logo.svg.
 8. public/llms.txt: a short plain-text summary (who, disciplines, location, notable clients from section 3's approved list, page URLs, contact). Low cost and harmless; don't overclaim its effect in your report.
 9. Remove placeholder assets in /public only if unreferenced.
@@ -292,7 +298,8 @@ WORK (branch site/p5-performance from main):
 3. Hero reels (/ or /about, and /animation): keep the autoplaying-muted-loop look, but render a poster image first (pull it from Vimeo oEmbed) as the LCP element and only mount the Vimeo iframe after the page has loaded (requestIdleCallback or when in view). Respect prefers-reduced-motion by not autoplaying.
 4. Social cards: replace the per-card <video preload="metadata"> still-frame trick with poster JPGs extracted with ffmpeg. If Vimeo links were provided above, switch those four items to Vimeo embeds and delete the full-length MP4s from public/videos/social; if not, keep the MP4s but make sure nothing downloads them until the modal opens.
 5. Hover previews: keep them, but preload="none" and only attach the src on hover/focus (desktop). Don't load them at all on touch devices.
-6. Re-measure with the same method as step 1.
+6. JS payload: since P1, every page's client bundle includes all of lib/projects.ts (~+18 kB first-load JS on /animation, /editing, /storyboards). Have each server page.tsx resolve its own sections and pass only those projects as props to its client component, so the full data file stays server-side.
+7. Re-measure with the same method as step 1.
 
 DONE WHEN: pnpm build and tsc pass; pages look identical at 375/768/1280px; before/after numbers are in the report; no visual regressions in the modal at full size (storyboard pages must stay sharp enough to read). Commit on site/p5-performance; do not push or merge. Do not rewrite git history to remove old large files; mention the option in your report instead.
 
@@ -304,6 +311,7 @@ Finish with the Builder Report (format in section 2 of the doc), plus a before/a
 ## 6. Owner tasks (no builder needed)
 
 - [ ] Fill in section 4 (political ads) and decide on naming candidates.
+- [ ] Before P3: give clients for Surface Pro (Microsoft or via an agency?), Women's Fit Collection, Innovation, Walker Bot and Holiday Card, or say "leave blank".
 - [ ] Edit/approve section 3 copy; confirm which clients you may name and fill the [brackets].
 - [ ] Collect 2–3 real testimonials (LinkedIn recommendations, past client emails, with permission).
 - [x] Confirm production domain and hosting provider: willsamatis.com, Vercel.
