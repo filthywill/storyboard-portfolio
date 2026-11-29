@@ -715,7 +715,7 @@ export const reel: Project = {
   roles: ["Motion Graphics", "Animation"],
   discipline: "animation",
   description: "2024 reel of motion graphics work, from 2D to 3D animation.",
-  thumbnail: "/portfolio/thumbs/reel-poster.jpg",
+  thumbnail: "/portfolio/thumbs/reel-poster-v2.jpg",
   alt: "Will Samatis motion graphics reel",
   video: { provider: "vimeo", id: "996804148" },
   vimeoUploadDate: "2024-08-09 15:16:21",

@@ -343,7 +343,7 @@ Finish with the Builder Report (format in section 2 of the doc), plus a before/a
 - [ ] Collect 2–3 real testimonials (LinkedIn recommendations, past client emails, with permission).
 - [x] Confirm production domain and hosting provider: **www.samatis.com** on Vercel (corrected 2026-11-29; willsamatis.com is the retired old site and 308-redirects to it).
 - [x] Google Search Console and Bing Webmaster Tools verified for samatis.com.
-- [x] Reel poster: custom Vimeo thumbnail saved as public/portfolio/thumbs/reel-poster.jpg (2026-11-29). If the Vimeo thumbnail changes again, re-download it under a new filename (the image cache lasts 31 days).
+- [x] Reel poster: custom Vimeo thumbnail saved as public/portfolio/thumbs/reel-poster-v2.jpg (2026-11-29). If the Vimeo thumbnail changes again, re-download it under a new filename (the image cache lasts 31 days).
 - [ ] Optional: verify willsamatis.com in Search Console and use Change of Address → samatis.com.
 - [ ] In a couple of weeks: check Vercel Usage → Image Optimization against the plan's limits.
 - [ ] Optional: upload the 4 social videos to Vimeo (unlisted) for P5.
