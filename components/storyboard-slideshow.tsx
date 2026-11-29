@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import Image from "next/image"
+import Image, { getImageProps } from "next/image"
 import { BLUR_DATA_URL } from "@/components/portfolio/blur"
 
 const storyboardImages = [
@@ -16,6 +16,21 @@ const storyboardImages = [
   { src: "/storyboards/11.png", alt: "Outdoor sports scene with multiple characters" },
   { src: "/storyboards/12.png", alt: "Crowd scene with character interaction" },
 ]
+
+/** Half of the 1025px container at md+, full width below. Shared with the preloader so both fetch the same file. */
+const SIZES = "(max-width: 767px) 100vw, (max-width: 1024px) 50vw, 480px"
+const QUALITY = 85
+
+/** Load the same optimized variant the <Image> uses (not the original), so the browser cache serves both. */
+function loadSlide(src: string, onload: () => void, onerror: () => void) {
+  const { props } = getImageProps({ src, alt: "", fill: true, sizes: SIZES, quality: QUALITY })
+  const img = new window.Image()
+  img.onload = onload
+  img.onerror = onerror
+  if (props.srcSet) img.srcset = props.srcSet
+  if (props.sizes) img.sizes = props.sizes
+  img.src = props.src
+}
 
 export default function StoryboardSlideshow() {
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -33,13 +48,14 @@ export default function StoryboardSlideshow() {
       
       const preloadPromises = imagesToPreload.map((image, index) => {
         return new Promise<boolean>((resolve) => {
-          const img = new window.Image()
-          img.onload = () => {
-            setLoadedImages(prev => new Set(prev).add(index))
-            resolve(true)
-          }
-          img.onerror = () => resolve(false)
-          img.src = image.src
+          loadSlide(
+            image.src,
+            () => {
+              setLoadedImages(prev => new Set(prev).add(index))
+              resolve(true)
+            },
+            () => resolve(false),
+          )
         })
       })
 
@@ -64,11 +80,11 @@ export default function StoryboardSlideshow() {
 
     const nextIndex = (currentIndex + 1) % storyboardImages.length
     if (!loadedImages.has(nextIndex)) {
-      const img = new window.Image()
-      img.onload = () => {
-        setLoadedImages(prev => new Set(prev).add(nextIndex))
-      }
-      img.src = storyboardImages[nextIndex].src
+      loadSlide(
+        storyboardImages[nextIndex].src,
+        () => setLoadedImages(prev => new Set(prev).add(nextIndex)),
+        () => {},
+      )
     }
   }, [currentIndex, loadedImages, isReady])
 
@@ -136,10 +152,10 @@ export default function StoryboardSlideshow() {
             style={{
               transitionDuration: scalingImages.has(index) ? "4500ms" : "0ms",
             }}
-            priority={index < 4}
+            priority={index === 0}
             loading={index < 4 ? "eager" : "lazy"}
-            quality={85}
-            sizes="(max-width: 768px) 100vw, 50vw"
+            quality={QUALITY}
+            sizes={SIZES}
             placeholder="blur"
             blurDataURL={BLUR_DATA_URL}
           />

@@ -2,6 +2,8 @@ import { Badge } from "@/components/ui/badge"
 import { SiteHeader } from "@/components/site-header"
 import { ClosingCta } from "@/components/closing-cta"
 import { AnimationProjects } from "./animation-projects"
+import { formatDuration, reel, resolveSections, sections } from "@/lib/projects"
+import { ReelEmbed } from "@/components/reel-embed"
 import type { Metadata } from "next"
 import { pageMetadata, videoListJsonLd } from "@/lib/seo"
 import { JsonLd } from "@/components/json-ld"
@@ -36,27 +38,26 @@ export default function AnimationPage() {
             </div>
 
             <div className="relative">
-              <div className="aspect-video rounded-2xl overflow-hidden bg-muted">
-                <iframe
-                  src="https://player.vimeo.com/video/996804148?autoplay=1&loop=1&autopause=0&muted=1&title=0&byline=0&portrait=0"
-                  className="w-full h-full"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  title="Will Samatis animation reel"
-                />
+              <ReelEmbed
+                priority
+                videoId={reel.video?.provider === "vimeo" ? reel.video.id : ""}
+                poster={reel.thumbnail}
+                title="Will Samatis animation reel"
+                duration={reel.durationSeconds ? formatDuration(reel.durationSeconds) : undefined}
+              >
                 {/* Animation Reel Label */}
                 <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
                   <Badge variant="outline" className="px-4 py-1 text-sm font-medium bg-background/95 backdrop-blur-sm border-border/50 rounded-md">
                     Animation Reel
                   </Badge>
                 </div>
-              </div>
+              </ReelEmbed>
             </div>
           </div>
         </div>
       </section>
 
-      <AnimationProjects />
+      <AnimationProjects sections={resolveSections(sections.animation)} />
       <ClosingCta />
     </div>
   )

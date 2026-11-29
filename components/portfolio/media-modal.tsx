@@ -2,13 +2,26 @@
 
 import type React from "react"
 import { useCallback, useEffect, useId, useRef, useState } from "react"
-import Image from "next/image"
+import Image, { getImageProps } from "next/image"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
-import { projectImageAlt, vimeoEmbedUrl, type Project } from "@/lib/projects"
+import { projectImageAlt, vimeoEmbedUrl, type Project } from "@/lib/project-types"
 import { BLUR_DATA_URL } from "./blur"
 
 /** Minimum swipe distance in px. */
 const MIN_SWIPE = 50
+
+/** The dialog is max-w-6xl (1152px) inside p-4. Shared by the <Image> and the preloader so both pick the same file. */
+const PAGE_SIZES = "(max-width: 1184px) calc(100vw - 32px), 1152px"
+const PAGE_QUALITY = 90
+
+/** Warm the cache with the exact optimized variant the modal's <Image> will request. */
+function preloadPage(src: string) {
+  const { props } = getImageProps({ src, alt: "", fill: true, sizes: PAGE_SIZES, quality: PAGE_QUALITY })
+  const img = new window.Image()
+  if (props.srcSet) img.srcset = props.srcSet
+  if (props.sizes) img.sizes = props.sizes
+  img.src = props.src
+}
 
 /**
  * Open/close state for a page's MediaModal. Remembers which card opened it so focus can go back
@@ -22,10 +35,7 @@ export function useProjectModal() {
     triggerRef.current = trigger
     setProject(p)
     // Preload every page so paging is instant.
-    p.images?.forEach((src) => {
-      const img = new window.Image()
-      img.src = src
-    })
+    p.images?.forEach(preloadPage)
   }, [])
 
   const close = useCallback(() => {
@@ -194,7 +204,7 @@ function MediaModalInner({ project, onClose }: { project: Project; onClose: () =
                 />
               ) : (
                 <iframe
-                  src={vimeoEmbedUrl(project.video.id, project.video.hash)}
+                  src={vimeoEmbedUrl(project.video.id, project.video.hash, { autoplay: true })}
                   className="w-full h-full"
                   allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -211,8 +221,8 @@ function MediaModalInner({ project, onClose }: { project: Project; onClose: () =
                 className="object-contain"
                 onClick={(e) => e.stopPropagation()}
                 priority
-                quality={90}
-                sizes="100vw"
+                quality={PAGE_QUALITY}
+                sizes={PAGE_SIZES}
                 placeholder="blur"
                 blurDataURL={BLUR_DATA_URL}
               />

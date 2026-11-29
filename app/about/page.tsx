@@ -4,6 +4,8 @@ import Link from "next/link"
 import { SiteHeader } from "@/components/site-header"
 import { ContactSection } from "@/components/contact/contact-section"
 import { site } from "@/lib/site"
+import { ReelEmbed } from "@/components/reel-embed"
+import { formatDuration, reel } from "@/lib/projects"
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/seo"
 
@@ -88,15 +90,12 @@ export default function AboutPage() {
             </div>
 
             <div className="relative">
-              <div className="aspect-video rounded-2xl overflow-hidden bg-muted">
-                <iframe
-                  src="https://player.vimeo.com/video/996804148?autoplay=1&loop=1&autopause=0&muted=1&title=0&byline=0&portrait=0"
-                  className="w-full h-full"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  title="Will Samatis animation reel"
-                />
-              </div>
+              <ReelEmbed
+                videoId={reel.video?.provider === "vimeo" ? reel.video.id : ""}
+                poster={reel.thumbnail}
+                title="Will Samatis animation reel"
+                duration={reel.durationSeconds ? formatDuration(reel.durationSeconds) : undefined}
+              />
             </div>
           </div>
         </div>
