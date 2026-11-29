@@ -1,0 +1,159 @@
+"use client"
+
+import { useState } from "react"
+import Image from "next/image"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { cn } from "@/lib/utils"
+import type { CardStyle, Project } from "@/lib/projects"
+import { BLUR_DATA_URL } from "./blur"
+
+type StyleDef = {
+  card?: string
+  media?: string
+  header: string
+  title: string
+  /** undefined = no description line rendered */
+  description?: string
+  showCategory?: boolean
+  image: string
+  /** Cards with index below this load eagerly with priority. */
+  priorityCount: number
+}
+
+const IMAGE_COVER = "w-full h-full object-cover"
+
+/** Typography/spacing presets, matching each section's pre-refactor markup. */
+const CARD_STYLES: Record<CardStyle, StyleDef> = {
+  // Animation featured row: category badge, text fills the card height.
+  featured: {
+    card: "h-full flex flex-col",
+    media: "flex-shrink-0",
+    header: "p-4 md:p-5 flex-1 flex flex-col min-h-0",
+    title: "text-xl",
+    description: "flex-1",
+    showCategory: true,
+    image: IMAGE_COVER,
+    priorityCount: 3,
+  },
+  standard: { header: "p-4 md:p-5", title: "text-xl", description: "", image: IMAGE_COVER, priorityCount: 3 },
+  compact: { header: "p-3 md:p-4", title: "text-lg", description: "text-xs", image: IMAGE_COVER, priorityCount: 3 },
+  editing: { header: "p-3 md:p-4", title: "text-lg", description: "text-xs leading-snug", image: IMAGE_COVER, priorityCount: 3 },
+  // Corporate/Advertising had a hidden category badge above the title that still pushed it down 0.375rem.
+  "editing-spaced": {
+    header: "p-3 md:p-4",
+    title: "text-lg mt-1.5",
+    description: "text-xs leading-snug",
+    image: IMAGE_COVER,
+    priorityCount: 3,
+  },
+  storyboard: {
+    header: "px-3 pt-2 pb-2 md:px-3 md:pt-2.5 md:pb-2.5",
+    title: "text-base",
+    description: "",
+    image: "w-full h-full object-cover object-center scale-150 group-hover:scale-[1.65] transition-transform duration-300",
+    priorityCount: 2,
+  },
+  social: { header: "p-3 md:p-4", title: "text-lg", image: IMAGE_COVER, priorityCount: 0 },
+}
+
+const isVideoSrc = (src: string) => /\.(mp4|webm|mov)(\?|$)/i.test(src)
+
+export type OpenProject = (project: Project, trigger: HTMLElement) => void
+
+export function ProjectCard({
+  project,
+  index,
+  cardStyle,
+  className,
+  onOpen,
+}: {
+  project: Project
+  index: number
+  cardStyle: CardStyle
+  className?: string
+  onOpen: OpenProject
+}) {
+  const [hovered, setHovered] = useState(false)
+  const s = CARD_STYLES[cardStyle]
+  const priority = index < s.priorityCount
+
+  const card = (
+    <Card
+      className={cn(
+        "group overflow-hidden hover:shadow-lg transition-all duration-300",
+        // Keyboard focus ring around the whole card (the button inside is what takes focus).
+        "has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background",
+        s.card,
+        className,
+      )}
+    >
+      <button
+        type="button"
+        aria-label={`Open ${project.title}`}
+        aria-haspopup="dialog"
+        className={cn(
+          "block w-full aspect-[2/1] md:aspect-[4/3] overflow-hidden cursor-pointer relative focus-visible:outline-none",
+          s.media,
+        )}
+        onClick={(e) => onOpen(project, e.currentTarget)}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        {project.previewVideo && hovered && (
+          <video
+            src={project.previewVideo}
+            className="absolute inset-0 w-full h-full object-cover z-10"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+        )}
+
+        {isVideoSrc(project.thumbnail) ? (
+          // Social cards: paused first frame of the preview clip (P5 replaces with posters).
+          <video src={project.thumbnail} className={s.image} muted playsInline preload="metadata" />
+        ) : (
+          <Image
+            src={project.thumbnail}
+            alt={project.alt}
+            width={400}
+            height={300}
+            className={s.image}
+            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            quality={85}
+            sizes="(max-width: 525px) 100vw, (max-width: 768px) 50vw, 33vw"
+            placeholder="blur"
+            blurDataURL={BLUR_DATA_URL}
+          />
+        )}
+      </button>
+      <CardHeader className={s.header}>
+        {s.showCategory && (
+          <div className="flex items-center justify-between">
+            <Badge variant="secondary">{project.category}</Badge>
+          </div>
+        )}
+        <CardTitle className={cn("group-hover:text-primary transition-colors", s.title)}>{project.title}</CardTitle>
+        {s.description !== undefined && (
+          <CardDescription className={s.description || undefined}>{project.description}</CardDescription>
+        )}
+      </CardHeader>
+    </Card>
+  )
+
+  if (!project.hoverText) return card
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{card}</TooltipTrigger>
+      <TooltipContent side="top" className="max-w-[280px] whitespace-normal text-left px-3 py-2.5">
+        {project.hoverText}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
