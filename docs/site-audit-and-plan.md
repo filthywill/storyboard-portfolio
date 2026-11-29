@@ -271,6 +271,8 @@ Finish with the Builder Report (format in section 2 of the doc). Include before/
 
 ### P4 — Technical SEO & AI search
 
+> **Status: done, merged and pushed 2026-11-29.** SEO helpers live in lib/seo.ts (pageMetadata, JSON-LD) and lib/site.ts (siteUrl, pageSeo); llms.txt is a static route (app/llms.txt/route.ts); per-route opengraph-image.tsx files use lib/og-image.tsx. JSON-LD embedUrl is built with vimeoEmbedUrl().
+
 **Model:** Sonnet 5.5 · **Effort:** medium · **New session:** yes · **Branch:** `site/p4-seo` · **Requires:** P2 and P3 merged (both done 2026-11-29)
 
 ```
@@ -312,11 +314,11 @@ SOCIAL VIDEO VIMEO LINKS (optional): <BEM-Desserts, BMU-Holidays, MRX-Maria, PRM
 WORK (branch site/p5-performance from main):
 1. Baseline first: record the transfer size of each page's initial load and of the largest images (a quick script listing /public file sizes plus a Lighthouse mobile run if you can run one). Put the numbers in your report.
 2. Images: if hosting is Vercel, remove images.unoptimized so next/image serves resized AVIF/WebP, and make sure every <Image> has accurate `sizes`. Whatever the host, also downscale source originals in /public/portfolio and /public/storyboards to at most 2400px on the long edge at high quality (sharp or ffmpeg; keep filenames so references don't change). Card thumbnails should land well under 200 KB once served. If hosting is not Vercel, generate pre-sized WebP variants instead and wire them through the data.
-3. Hero reels (/ or /about, and /animation): keep the autoplaying-muted-loop look, but render a poster image first (pull it from Vimeo oEmbed) as the LCP element and only mount the Vimeo iframe after the page has loaded (requestIdleCallback or when in view). Respect prefers-reduced-motion by not autoplaying.
+3. Hero reels (/about and /animation; the home hero is already a still that opens the modal): keep the autoplaying-muted-loop look, but render a poster image first (pull it from Vimeo oEmbed) as the LCP element and only mount the Vimeo iframe after the page has loaded (requestIdleCallback or when in view). Respect prefers-reduced-motion by not autoplaying.
 4. Social cards: replace the per-card <video preload="metadata"> still-frame trick with poster JPGs extracted with ffmpeg. If Vimeo links were provided above, switch those four items to Vimeo embeds and delete the full-length MP4s from public/videos/social; if not, keep the MP4s but make sure nothing downloads them until the modal opens.
 5. Hover previews: keep them, but preload="none" and only attach the src on hover/focus (desktop). Don't load them at all on touch devices.
-6. JS payload: since P1, every page's client bundle includes all of lib/projects.ts (~+18 kB first-load JS on /animation, /editing, /storyboards). Have each server page.tsx resolve its own sections and pass only those projects as props to its client component, so the full data file stays server-side.
-7. Modal videos: add autoplay=1 to the Vimeo embed URL used by MediaModal (the click that opens it is the user gesture), so videos start without a second click.
+6. JS payload: since P1, every page's client bundle includes all of lib/projects.ts (~+18 kB first-load JS on /animation, /editing, /storyboards). Have each server page.tsx resolve its own sections and pass only those projects as props to its client component, so the full data file stays server-side. Client components also import helpers from lib/projects.ts (vimeoEmbedUrl, projectImageAlt, types); move the helpers somewhere that doesn't pull in the `projects` array (or precompute alt text on the server) so the split actually shrinks the bundle. Confirm with the build's First Load JS numbers.
+7. Modal videos: add autoplay=1 to the Vimeo embed URL used by MediaModal (the click that opens it is the user gesture), so videos start without a second click. vimeoEmbedUrl() also feeds the JSON-LD embedUrl in lib/seo.ts, so add an option or build the modal URL separately; the structured data must not gain autoplay. Keep the h= hash for unlisted videos (the six political ads).
 8. Reel poster: public/portfolio/thumbs/reel.jpg (used by the home hero) is Vimeo's default thumbnail, a mostly black "Motion Graphics" title card. Replace it with a vivid, representative frame. Ask the owner for the reel's master file path and pull a frame with ffmpeg, or ask them to pick a timestamp. Reuse the same poster for the About and Animation reel facades in step 3.
 9. Re-measure with the same method as step 1.
 
