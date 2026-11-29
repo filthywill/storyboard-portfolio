@@ -20,7 +20,7 @@ export type Project = {
   title: string
   client?: string
   agency?: string
-  /** What Will did on the project. Not rendered yet (P3 will show it). */
+  /** What Will did on the project. Shown with the client in the caption under each card title. */
   roles: string[]
   discipline: Discipline
   year?: number
@@ -37,7 +37,7 @@ export type Project = {
   video?: ProjectVideo
   /** Pages shown in the modal when there is no video. */
   images?: string[]
-  /** Storyboards: tooltip text shown on hover. */
+  /** Storyboards: visible caption under the card title. */
   hoverText?: string
   /** Vimeo oEmbed `upload_date`, verbatim ("YYYY-MM-DD HH:mm:ss", Vimeo account time). */
   vimeoUploadDate?: string
@@ -220,6 +220,7 @@ export const projects: Project[] = [
   {
     slug: "innovation",
     title: "Innovation",
+    client: "The Andover Companies",
     roles: ["Motion Graphics"],
     discipline: "animation",
     category: "Motion Graphics",
@@ -279,6 +280,7 @@ export const projects: Project[] = [
   {
     slug: "womens-fit-collection",
     title: "Women's Fit Collection",
+    client: "Under Armour",
     roles: ["Visual Effects"],
     discipline: "animation",
     category: "Visual Effects",
@@ -324,6 +326,7 @@ export const projects: Project[] = [
     // Vimeo oEmbed returns no upload_date/duration/thumbnail for this video (restricted).
     slug: "surface-pro",
     title: "Surface Pro",
+    client: "Microsoft",
     roles: ["Motion Graphics"],
     discipline: "animation",
     category: "Motion Graphics",
@@ -395,6 +398,7 @@ export const projects: Project[] = [
   {
     slug: "holiday-card",
     title: "Holiday Card",
+    client: "American Tower",
     roles: ["2D Animation"],
     discipline: "animation",
     category: "2D Animation",
@@ -624,6 +628,23 @@ export const projects: Project[] = [
     video: { provider: "file", src: "/videos/social/PRM-South_01.mp4" },
   },
 ]
+
+/**
+ * The motion graphics reel. Not part of any grid: Home's "Watch the reel" opens it in the MediaModal,
+ * and About/Animation embed it directly. Thumbnail is the Vimeo oEmbed still, saved locally.
+ */
+export const reel: Project = {
+  slug: "reel",
+  title: "Will Samatis Motion Graphics 2024",
+  roles: ["Motion Graphics", "Animation"],
+  discipline: "animation",
+  description: "2024 reel of motion graphics work, from 2D to 3D animation.",
+  thumbnail: "/portfolio/thumbs/reel.jpg",
+  alt: "Will Samatis motion graphics reel",
+  video: { provider: "vimeo", id: "996804148" },
+  vimeoUploadDate: "2024-08-09 15:16:21",
+  durationSeconds: 72,
+}
 
 // ───────────────────────────── Sections ─────────────────────────────
 

@@ -1,7 +1,6 @@
 "use client"
 
 import { SectionHeaderBadge } from "@/components/section-header-badge"
-import { TooltipProvider } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import { getProjects, type SectionDef } from "@/lib/projects"
 import { gridClasses } from "./grid-variants"
@@ -53,8 +52,6 @@ export function ProjectSection({
     </div>
   )
 
-  const hasTooltips = items.some((p) => p.hoverText)
-
   const panel = (
     <div className={cn("bg-muted/80 rounded-3xl border border-muted/30", panelClassName)}>
       {section.title && (
@@ -62,7 +59,7 @@ export function ProjectSection({
           <SectionHeaderBadge>{section.title}</SectionHeaderBadge>
         </h2>
       )}
-      {hasTooltips ? <TooltipProvider delayDuration={300}>{grid}</TooltipProvider> : grid}
+      {grid}
     </div>
   )
 

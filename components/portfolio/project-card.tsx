@@ -4,7 +4,6 @@ import { useState } from "react"
 import Image from "next/image"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { cn } from "@/lib/utils"
 import type { CardStyle, Project } from "@/lib/projects"
 import { BLUR_DATA_URL } from "./blur"
@@ -14,6 +13,8 @@ type StyleDef = {
   media?: string
   header: string
   title: string
+  /** Client · role caption under the title. */
+  meta: string
   /** undefined = no description line rendered */
   description?: string
   showCategory?: boolean
@@ -23,6 +24,8 @@ type StyleDef = {
 }
 
 const IMAGE_COVER = "w-full h-full object-cover"
+const META_SM = "text-sm font-medium text-foreground/80"
+const META_XS = "text-xs font-medium text-foreground/80"
 
 /** Typography/spacing presets, matching each section's pre-refactor markup. */
 const CARD_STYLES: Record<CardStyle, StyleDef> = {
@@ -32,18 +35,27 @@ const CARD_STYLES: Record<CardStyle, StyleDef> = {
     media: "flex-shrink-0",
     header: "p-4 md:p-5 flex-1 flex flex-col min-h-0",
     title: "text-xl",
+    meta: META_SM,
     description: "flex-1",
     showCategory: true,
     image: IMAGE_COVER,
     priorityCount: 3,
   },
-  standard: { header: "p-4 md:p-5", title: "text-xl", description: "", image: IMAGE_COVER, priorityCount: 3 },
-  compact: { header: "p-3 md:p-4", title: "text-lg", description: "text-xs", image: IMAGE_COVER, priorityCount: 3 },
-  editing: { header: "p-3 md:p-4", title: "text-lg", description: "text-xs leading-snug", image: IMAGE_COVER, priorityCount: 3 },
+  standard: { header: "p-4 md:p-5", title: "text-xl", meta: META_SM, description: "", image: IMAGE_COVER, priorityCount: 3 },
+  compact: { header: "p-3 md:p-4", title: "text-lg", meta: META_XS, description: "text-xs", image: IMAGE_COVER, priorityCount: 3 },
+  editing: {
+    header: "p-3 md:p-4",
+    title: "text-lg",
+    meta: META_XS,
+    description: "text-xs leading-snug",
+    image: IMAGE_COVER,
+    priorityCount: 3,
+  },
   // Corporate/Advertising had a hidden category badge above the title that still pushed it down 0.375rem.
   "editing-spaced": {
     header: "p-3 md:p-4",
     title: "text-lg mt-1.5",
+    meta: META_XS,
     description: "text-xs leading-snug",
     image: IMAGE_COVER,
     priorityCount: 3,
@@ -51,11 +63,19 @@ const CARD_STYLES: Record<CardStyle, StyleDef> = {
   storyboard: {
     header: "px-3 pt-2 pb-2 md:px-3 md:pt-2.5 md:pb-2.5",
     title: "text-base",
-    description: "",
+    meta: META_XS,
+    // Storyboards show hoverText (the project blurb) here instead of `description`.
+    description: "text-xs leading-snug",
     image: "w-full h-full object-cover object-center scale-150 group-hover:scale-[1.65] transition-transform duration-300",
     priorityCount: 2,
   },
-  social: { header: "p-3 md:p-4", title: "text-lg", image: IMAGE_COVER, priorityCount: 0 },
+  social: { header: "p-3 md:p-4", title: "text-lg", meta: META_XS, image: IMAGE_COVER, priorityCount: 0 },
+}
+
+/** "Client · Role, Role". Agency is named when there's no client; blank parts are skipped. */
+export function projectCaption(project: Project): string {
+  const who = project.client ?? (project.agency ? `${project.agency} (agency)` : undefined)
+  return [who, project.roles.join(", ")].filter(Boolean).join(" · ")
 }
 
 const isVideoSrc = (src: string) => /\.(mp4|webm|mov)(\?|$)/i.test(src)
@@ -79,7 +99,9 @@ export function ProjectCard({
   const s = CARD_STYLES[cardStyle]
   const priority = index < s.priorityCount
 
-  const card = (
+  const caption = projectCaption(project)
+
+  return (
     <Card
       className={cn(
         "group overflow-hidden hover:shadow-lg transition-all duration-300",
@@ -139,21 +161,11 @@ export function ProjectCard({
           </div>
         )}
         <CardTitle className={cn("group-hover:text-primary transition-colors", s.title)}>{project.title}</CardTitle>
+        {caption && <p className={s.meta}>{caption}</p>}
         {s.description !== undefined && (
-          <CardDescription className={s.description || undefined}>{project.description}</CardDescription>
+          <CardDescription className={s.description || undefined}>{project.hoverText || project.description}</CardDescription>
         )}
       </CardHeader>
     </Card>
-  )
-
-  if (!project.hoverText) return card
-
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>{card}</TooltipTrigger>
-      <TooltipContent side="top" className="max-w-[280px] whitespace-normal text-left px-3 py-2.5">
-        {project.hoverText}
-      </TooltipContent>
-    </Tooltip>
   )
 }
