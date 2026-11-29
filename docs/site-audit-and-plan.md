@@ -301,6 +301,8 @@ Finish with the Builder Report (format in section 2 of the doc), and add a short
 
 ### P5 — Media performance
 
+> **Status: done, merged and pushed 2026-11-29.** Vercel image optimization (AVIF/WebP, 31-day cache), originals capped at 2400px, reel facade (components/reel-embed.tsx), hover previews on hover/focus only, project data kept server-side (client code imports lib/project-types.ts). Mobile Lighthouse LCP on /storyboards went from 26.1s to 3.4s. Still open: reel.jpg is the dark Vimeo default; the four social MP4s remain self-hosted.
+
 **Model:** Sonnet 5.5 · **Effort:** medium · **New session:** yes · **Branch:** `site/p5-performance` · **Requires:** P1 merged; tell the builder where the site is hosted; optionally Vimeo links for the 4 social videos
 
 ```
@@ -339,7 +341,11 @@ Finish with the Builder Report (format in section 2 of the doc), plus a before/a
 - [ ] Check RESEND_API_KEY is set in Vercel → Settings → Environment Variables, then send a test through the live form.
 - [ ] Add the business phone line to lib/site.ts once it exists.
 - [ ] Collect 2–3 real testimonials (LinkedIn recommendations, past client emails, with permission).
-- [x] Confirm production domain and hosting provider: willsamatis.com, Vercel.
+- [x] Confirm production domain and hosting provider: **www.samatis.com** on Vercel (corrected 2026-11-29; willsamatis.com is the retired old site and 308-redirects to it).
+- [x] Google Search Console and Bing Webmaster Tools verified for samatis.com.
+- [ ] Set a vivid custom thumbnail for the reel on Vimeo, then have reel.jpg refreshed from oEmbed.
+- [ ] Optional: verify willsamatis.com in Search Console and use Change of Address → samatis.com.
+- [ ] In a couple of weeks: check Vercel Usage → Image Optimization against the plan's limits.
 - [ ] Optional: upload the 4 social videos to Vimeo (unlisted) for P5.
 - [ ] Optional: cut a 60–90s editing reel (A9), now with the political spots.
 - [ ] After P4 deploys: Google Search Console + Bing Webmaster Tools, sitemap submission; align LinkedIn/Vimeo/Behance headlines with the umbrella line and link to the site; consider a Google Business Profile (service-area business, Boston).
