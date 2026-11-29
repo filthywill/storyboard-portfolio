@@ -1,16 +1,18 @@
 "use client"
 
-import { sections } from "@/lib/projects"
+import type { ResolvedSection } from "@/lib/project-types"
 import { MediaModal, useProjectModal } from "@/components/portfolio/media-modal"
 import { ProjectSection } from "@/components/portfolio/project-section"
 
-export function EditingProjects() {
+export type EditingProjectsSections = Record<"political" | "documentary" | "corporate" | "advertising" | "social", ResolvedSection>
+
+/** Sections arrive resolved from the server page, so lib/projects.ts stays out of the client bundle. */
+export function EditingProjects({ sections: s }: { sections: EditingProjectsSections }) {
   const modal = useProjectModal()
-  const s = sections.editing
 
   return (
     <>
-      <ProjectSection section={s.political} onOpen={modal.open} />
+      <ProjectSection section={s.political} priority onOpen={modal.open} />
       <ProjectSection section={s.documentary} onOpen={modal.open} />
 
       {/* Corporate & Advertising: side-by-side at lg (1024px), each max 2 columns */}

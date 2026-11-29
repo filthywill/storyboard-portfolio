@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge"
 import { SiteHeader } from "@/components/site-header"
 import { ClosingCta } from "@/components/closing-cta"
 import { EditingProjects } from "./editing-projects"
+import { resolveSections, sections } from "@/lib/projects"
 import type { Metadata } from "next"
 import { pageMetadata, videoListJsonLd } from "@/lib/seo"
 import { JsonLd } from "@/components/json-ld"
@@ -34,7 +35,7 @@ export default function EditingPage() {
         </div>
       </section>
 
-      <EditingProjects />
+      <EditingProjects sections={resolveSections(sections.editing)} />
       <ClosingCta />
     </div>
   )

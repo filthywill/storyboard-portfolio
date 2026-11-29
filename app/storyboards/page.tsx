@@ -3,6 +3,7 @@ import StoryboardSlideshow from "@/components/storyboard-slideshow"
 import { SiteHeader } from "@/components/site-header"
 import { ClosingCta } from "@/components/closing-cta"
 import { StoryboardProjects } from "./storyboard-projects"
+import { resolveSections, sections } from "@/lib/projects"
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/seo"
 
@@ -39,7 +40,7 @@ export default function StoryboardsPage() {
         </div>
       </section>
 
-      <StoryboardProjects />
+      <StoryboardProjects sections={resolveSections(sections.storyboards)} />
       <ClosingCta />
     </div>
   )

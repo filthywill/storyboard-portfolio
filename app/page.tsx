@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header"
 import { SectionHeaderBadge } from "@/components/section-header-badge"
 import { ContactSection } from "@/components/contact/contact-section"
 import { BLUR_DATA_URL } from "@/components/portfolio/blur"
-import { getProject } from "@/lib/projects"
+import { getProject, reel } from "@/lib/projects"
 import { howIWork, selectedClients, site } from "@/lib/site"
 import { HomeHero } from "./home-hero"
 import type { Metadata } from "next"
@@ -50,7 +50,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="py-8 md:py-14">
         <div className="container max-w-[1025px] mx-auto px-4">
-          <HomeHero>
+          <HomeHero reel={reel}>
             <div className="space-y-4">
               <Badge variant="outline" className="w-fit px-3 py-1 text-xs sm:text-sm font-medium">
                 {site.tagline}

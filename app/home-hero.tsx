@@ -6,17 +6,13 @@ import { Play } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { MediaModal, useProjectModal } from "@/components/portfolio/media-modal"
 import { BLUR_DATA_URL } from "@/components/portfolio/blur"
-import { reel } from "@/lib/projects"
-
-function formatDuration(seconds: number) {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
-}
+import { formatDuration, type Project } from "@/lib/project-types"
 
 /**
  * Home hero: intro copy (children, rendered on the server) + CTAs + a still of the reel.
  * The reel only loads the Vimeo player when someone asks for it (no autoplaying iframe here).
  */
-export function HomeHero({ children }: { children: ReactNode }) {
+export function HomeHero({ reel, children }: { reel: Project; children: ReactNode }) {
   const modal = useProjectModal()
   const duration = reel.durationSeconds ? formatDuration(reel.durationSeconds) : null
 

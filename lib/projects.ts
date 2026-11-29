@@ -5,49 +5,14 @@
  *   1. Add an entry to `projects` below (slug must be unique).
  *   2. Add its slug to the `slugs` list of the section it belongs to in `sections`.
  * Nothing else needs to change; pages render sections through components/portfolio/*.
+ *
+ * Server-only in practice: client components import types/helpers from ./project-types and get
+ * their projects as props, so this array never ships to the browser.
  */
 
-export type Discipline = "storyboards" | "animation" | "editing" | "social"
+import type { Project, ResolvedSection, SectionDef } from "./project-types"
 
-export type ProjectVideo =
-  /** `hash`: privacy hash of an unlisted video (vimeo.com/<id>/<hash>), sent as the embed's `h` parameter. */
-  | { provider: "vimeo"; id: string; hash?: string }
-  | { provider: "file"; src: string }
-
-export type Project = {
-  /** Unique, URL-safe id. Also the thumbnail filename for Vimeo-sourced thumbs (public/portfolio/thumbs/<slug>.jpg). */
-  slug: string
-  /** Title shown on the card. */
-  title: string
-  client?: string
-  agency?: string
-  /** What Will did on the project. Shown with the client in the caption under each card title. */
-  roles: string[]
-  discipline: Discipline
-  year?: number
-  /** Short line shown under the title on cards. May be "" (storyboard cards render an empty line). */
-  description: string
-  /** Label shown in the badge on featured cards (e.g. "Motion Graphics"). */
-  category?: string
-  /** Card image. A .mp4 path is rendered as a paused first frame (social cards). */
-  thumbnail: string
-  /** Image alt text. If it's just the title, projectImageAlt() builds a descriptive one from the data. */
-  alt: string
-  /** CSS object-position for the card image, when the default center crop cuts off faces or key text. */
-  thumbnailPosition?: string
-  /** Muted loop that plays while the card is hovered. */
-  previewVideo?: string
-  /** If present, the modal plays this instead of showing `images`. */
-  video?: ProjectVideo
-  /** Pages shown in the modal when there is no video. */
-  images?: string[]
-  /** Storyboards: visible caption under the card title. */
-  hoverText?: string
-  /** Vimeo oEmbed `upload_date`, verbatim ("YYYY-MM-DD HH:mm:ss", Vimeo account time). */
-  vimeoUploadDate?: string
-  /** Vimeo oEmbed `duration`, in seconds. */
-  durationSeconds?: number
-}
+export * from "./project-types"
 
 export const projects: Project[] = [
   // ───────────────────────────── Storyboards ─────────────────────────────
@@ -697,7 +662,7 @@ export const projects: Project[] = [
     roles: ["Editor"],
     discipline: "social",
     description: "",
-    thumbnail: "/videos/social/BEM-Desserts_01_P.mp4",
+    thumbnail: "/portfolio/thumbs/social-beacon-mutual.jpg",
     alt: "Beacon Mutual",
     previewVideo: "/videos/social/BEM-Desserts_01_P.mp4",
     video: { provider: "file", src: "/videos/social/BEM-Desserts_01.mp4" },
@@ -709,7 +674,7 @@ export const projects: Project[] = [
     roles: ["Editor"],
     discipline: "social",
     description: "",
-    thumbnail: "/videos/social/BMU-Holidays_01_P.mp4",
+    thumbnail: "/portfolio/thumbs/social-boston-mutual.jpg",
     alt: "Boston Mutual",
     previewVideo: "/videos/social/BMU-Holidays_01_P.mp4",
     video: { provider: "file", src: "/videos/social/BMU-Holidays_01.mp4" },
@@ -721,7 +686,7 @@ export const projects: Project[] = [
     roles: ["Editor"],
     discipline: "social",
     description: "",
-    thumbnail: "/videos/social/MRX-Maria-01_P.mp4",
+    thumbnail: "/portfolio/thumbs/social-midrex.jpg",
     alt: "Midrex",
     previewVideo: "/videos/social/MRX-Maria-01_P.mp4",
     video: { provider: "file", src: "/videos/social/MRX-Maria-01.mp4" },
@@ -733,7 +698,7 @@ export const projects: Project[] = [
     roles: ["Editor"],
     discipline: "social",
     description: "",
-    thumbnail: "/videos/social/PRM-South_01_P.mp4",
+    thumbnail: "/portfolio/thumbs/social-primed.jpg",
     alt: "PriMed",
     previewVideo: "/videos/social/PRM-South_01_P.mp4",
     video: { provider: "file", src: "/videos/social/PRM-South_01.mp4" },
@@ -758,32 +723,6 @@ export const reel: Project = {
 }
 
 // ───────────────────────────── Sections ─────────────────────────────
-
-/**
- * Grid layouts. Each maps to fixed Tailwind breakpoints in components/portfolio/grid-variants.ts.
- *  - featured : 1 → 2 cols @475 → 3 cols @685; an odd last card is centered while 2-up.
- *  - quad     : 1 → 2 @475 → 4 @768.
- *  - pair     : 1 → 2 @475.
- *  - trio     : 1 → 2 @475 → 3 @685; an odd last card is centered while 2-up.
- *  - auto     : storyboards; 1 → 2 @475 → (4 @768 if > 3 cards, else 3 @685); an odd last card is centered while 2-up.
- *  - social   : 1 → 2 @475 → 3 @685 → 4 @768.
- */
-export type GridVariant = "featured" | "quad" | "pair" | "trio" | "auto" | "social"
-
-/** Card typography/spacing presets; see components/portfolio/project-card.tsx. */
-export type CardStyle = "featured" | "standard" | "compact" | "editing" | "editing-spaced" | "storyboard" | "social"
-
-export type SectionDef = {
-  /** Anchor id on the <section> (linked from the About page, e.g. /animation#motion-graphics). */
-  id?: string
-  /** Header badge text. Omit for a section with no header (Animation featured row). */
-  title?: string
-  slugs: string[]
-  grid: GridVariant
-  card: CardStyle
-  /** For grid "auto": max width of a centered orphan card. */
-  orphanMaxWidth?: 420 | 520
-}
 
 export const sections = {
   storyboards: {
@@ -907,26 +846,12 @@ export function getProjects(slugs: string[]): Project[] {
   return slugs.map(getProject)
 }
 
-const ROLE_PHRASE: Partial<Record<Discipline, string>> = { editing: "edited", social: "edited" }
-
-/**
- * Descriptive alt text for a project's images, e.g. "Still from Innovation, motion graphics for
- * The Andover Companies by Will Samatis". A hand-written `alt` (anything other than the title) wins.
- */
-export function projectImageAlt(p: Project): string {
-  if (p.alt && p.alt !== p.title) return p.alt
-  const name = p.title.replace(/ - /g, " ")
-  if (p.discipline === "storyboards") {
-    // "Reebok Boxing storyboard panels by …": skip "for <client>" when the title already names them.
-    const forClient = p.client && !name.startsWith(p.client) ? ` for ${p.client}` : ""
-    return `${name} storyboard panels${forClient} by Will Samatis`
-  }
-  const what = ROLE_PHRASE[p.discipline] ?? p.roles.join(" and ").toLowerCase()
-  return `Still from ${name}, ${what}${p.client ? ` for ${p.client}` : ""} by Will Samatis`
+/** A section with its projects looked up, for passing from a server page to its client component. */
+export function resolveSection({ slugs, ...rest }: SectionDef): ResolvedSection {
+  return { ...rest, projects: getProjects(slugs) }
 }
 
-/** `hash` is the privacy hash of an unlisted video; without it the embed refuses to play. */
-export function vimeoEmbedUrl(id: string, hash?: string): string {
-  const h = hash ? `h=${hash}&` : ""
-  return `https://player.vimeo.com/video/${id}?${h}badge=0&autopause=0&player_id=0&app_id=58479`
+/** Resolve every section of a page (server-side) for its client component. */
+export function resolveSections<K extends string>(defs: Record<K, SectionDef>): Record<K, ResolvedSection> {
+  return Object.fromEntries(Object.entries<SectionDef>(defs).map(([k, d]) => [k, resolveSection(d)])) as Record<K, ResolvedSection>
 }
