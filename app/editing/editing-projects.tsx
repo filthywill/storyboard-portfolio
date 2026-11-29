@@ -18,7 +18,7 @@ export function EditingProjects() {
         <ProjectSection section={s.advertising} onOpen={modal.open} contained={false} />
       </div>
 
-      <ProjectSection section={s.social} onOpen={modal.open} className="pt-1 pb-8" />
+      <ProjectSection section={s.social} onOpen={modal.open} className="pt-1 pb-2" />
       <MediaModal project={modal.project} onClose={modal.close} />
     </>
   )

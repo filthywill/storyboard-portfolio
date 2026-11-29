@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge"
 import { SiteHeader } from "@/components/site-header"
+import { ClosingCta } from "@/components/closing-cta"
 import { EditingProjects } from "./editing-projects"
 
 export default function EditingPage() {
@@ -12,11 +13,14 @@ export default function EditingPage() {
         <div className="container max-w-[1025px] mx-auto px-4">
           <div className="flex flex-col items-center justify-center text-center space-y-3">
             <Badge variant="outline" className="w-fit px-4 py-1 text-md">
-              Video Editor
+              Video Editing
             </Badge>
-            <h1 className="text-4xl md:text-4xl font-bold tracking-tight max-w-3xl">
-              Telling Stories Through <span className="text-primary">Film</span>
+            <h1 className="text-3xl md:text-4xl font-bold tracking-tight max-w-3xl text-balance">
+              Video Editor: Documentary, Commercial &amp; Social
             </h1>
+            <p className="text-xl">
+              Telling stories through <span className="font-semibold">film</span>.
+            </p>
             <p className="text-md md:text-md text-muted-foreground max-w-2xl" style={{ lineHeight: '1.3' }}>
             My editing approach focuses on clarity and intent, designed to tell stories that land their message effectively. I've cut a wide range of work — from documentaries to promotional content and performance-driven ads — shaping raw footage with an emphasis on pacing, structure, and flow.
             </p>
@@ -25,6 +29,7 @@ export default function EditingPage() {
       </section>
 
       <EditingProjects />
+      <ClosingCta />
     </div>
   )
 }

@@ -12,7 +12,7 @@ export function StoryboardProjects() {
     <>
       <ProjectSection section={s.film} onOpen={modal.open} className="pt-4 pb-2" />
       <ProjectSection section={s.animation} onOpen={modal.open} />
-      <ProjectSection section={s.motionGraphics} onOpen={modal.open} className="pt-0 pb-12" />
+      <ProjectSection section={s.motionGraphics} onOpen={modal.open} className="pt-0 pb-2" />
       <MediaModal project={modal.project} onClose={modal.close} />
     </>
   )

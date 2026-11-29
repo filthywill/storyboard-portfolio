@@ -2,6 +2,8 @@ import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 
 import { SiteHeader } from "@/components/site-header"
+import { ContactSection } from "@/components/contact/contact-section"
+import { site } from "@/lib/site"
 
 export default function AboutPage() {
   return (
@@ -12,9 +14,9 @@ export default function AboutPage() {
       <section className="relative py-6 md:py-6 pb-4 md:pb-4 overflow-hidden">
         <div className="container max-w-[1025px] mx-auto px-4">
           <div className="text-center space-y-3">
-                     <Badge variant="outline">About Me</Badge>
+            <Badge variant="outline">{site.tagline}</Badge>
             <h1 className="text-4xl md:text-4xl font-bold tracking-tight">
-              Artist and Motion Designer
+              About Will Samatis
             </h1>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
               <Link href="/storyboards" className="hover:text-primary transition-colors underline-offset-4 hover:underline">
@@ -42,12 +44,18 @@ export default function AboutPage() {
         <div className="container max-w-[1025px] mx-auto px-8">
           <div className="grid md:grid-cols-2 gap-6 items-center">
             <div className="space-y-6">
-              <div className="space-y-2">
-                
-              
-                <p className="text-md text-muted-foreground">
-                I’ve worked with a range of studios and global brands 
-                over the years, helping bring stories and designs to life. Whether I’m drawing up a concept or refining an animation sequence, I enjoy the process and finding creative ways to solve problems. I’m always exploring new ways to push myself and keep growing as an artist and editor. 
+              <div className="space-y-3 text-md text-muted-foreground">
+                <p>
+                  I&apos;m a storyboard artist, animator and video editor based in Boston, with 15+ years in film,
+                  animation and commercial production. I&apos;ve drawn boards for Red Bull, Reebok and Subway, created
+                  motion graphics and visual effects for Under Armour, Microsoft, KIND and SolidWorks, and edited
+                  corporate and documentary films for Converse and Midrex.
+                </p>
+                <p>
+                  Because I cover the whole pipeline, from storyboards and animatics through animation to the final
+                  edit, your project can stay with one person from first sketch to delivery. I work directly with
+                  agencies, in-house brand teams, production companies and campaigns: on-site in New England, remote
+                  anywhere.
                 </p>
               </div>
 
@@ -90,53 +98,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-6 bg-muted/50">
-        <div className="container max-w-[1025px] mx-auto px-4">
-          <div className="text-center space-y-2 mb-6">
-            <Badge variant="outline">Contact</Badge>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-4 max-w-3xl mx-auto">
-            <div className="text-center space-y-2">
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                <svg className="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <div>
-                <div className="font-semibold text-base">Email</div>
-                <div className="text-sm text-muted-foreground">wsamatis@gmail.com</div>
-              </div>
-            </div>
-
-            <div className="text-center space-y-2">
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                <svg className="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                </svg>
-              </div>
-              <div>
-                <div className="font-semibold text-base">Phone</div>
-                <div className="text-sm text-muted-foreground">+1 (781) 983-7173</div>
-              </div>
-            </div>
-
-            <div className="text-center space-y-2">
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                <svg className="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <div>
-                <div className="font-semibold text-base">Location</div>
-                <div className="text-sm text-muted-foreground">Boston, MA</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ContactSection />
 
     </div>
   )

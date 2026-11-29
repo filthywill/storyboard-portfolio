@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge"
 import { SiteHeader } from "@/components/site-header"
+import { ClosingCta } from "@/components/closing-cta"
 import { AnimationProjects } from "./animation-projects"
 
 export default function AnimationPage() {
@@ -14,12 +15,14 @@ export default function AnimationPage() {
             <div className="space-y-8 flex flex-col justify-center">
               <div className="space-y-3">
                 <Badge variant="outline" className="w-fit px-4 py-1 text-md">
-                  Animation & Motion Graphics Designer
+                  Motion &amp; Animation
                 </Badge>
-                <h1 className="text-4xl md:text-4xl font-bold tracking-tight">
-                  Bringing Ideas to <span className="text-primary">Life</span>
+                <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-balance">
+                  Motion Graphics Designer &amp; Animator
                 </h1>
-                <p className="text-xl">Telling stories through art and design.</p>
+                <p className="text-xl">
+                  Bringing ideas to <span className="font-semibold">life</span>: telling stories through art and design.
+                </p>
                 <p className="text-md text-muted-foreground">
                 I work across both 2D and 3D animation, with experience ranging from character animation and motion graphics to visual effects for film. Over the years, I’ve collaborated with talented studios and globally recognized brands to create everything from music videos to advertising campaigns.
                 </p>
@@ -48,6 +51,7 @@ export default function AnimationPage() {
       </section>
 
       <AnimationProjects />
+      <ClosingCta />
     </div>
   )
 }
