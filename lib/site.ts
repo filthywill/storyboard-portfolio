@@ -53,5 +53,5 @@ export const navLinks = [
 ] as const
 
 /** Contact form project types. Must match the API route's schema. */
-export const projectTypes = ["Storyboards", "Animation & Motion", "Editing", "Other"] as const
+export const projectTypes = ["Storyboards", "Animation & Motion", "Editing", "Political", "Other"] as const
 export type ProjectType = (typeof projectTypes)[number]

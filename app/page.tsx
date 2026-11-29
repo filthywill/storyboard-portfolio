@@ -29,7 +29,7 @@ const disciplines = [
     title: "Video Editing",
     href: "/editing",
     cta: "See editing",
-    blurb: "Documentary, corporate, advertising and social spots, cut for pace and message.",
+    blurb: "Documentary, corporate, advertising, social and political spots, cut for pace and message.",
     project: getProject("converse-newline"),
   },
 ]

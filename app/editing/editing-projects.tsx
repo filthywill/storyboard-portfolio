@@ -10,6 +10,7 @@ export function EditingProjects() {
 
   return (
     <>
+      <ProjectSection section={s.political} onOpen={modal.open} />
       <ProjectSection section={s.documentary} onOpen={modal.open} />
 
       {/* Corporate & Advertising: side-by-side at lg (1024px), each max 2 columns */}
