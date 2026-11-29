@@ -227,7 +227,22 @@ DONE WHEN: pnpm build and npx tsc --noEmit pass; the new section renders correct
 Finish with the Builder Report (format in section 2 of the doc). Add a table of each ad: slug, video provider/id, thumbnail size (KB), preview size (KB or "none"), duration. Put the screenshot paths in the report.
 ```
 
+**P2 addendum (P3 merged first).** Paste this together with the intake:
+
+```
+ADDENDUM FROM THE DIRECTOR: P3 (positioning) has been merged to main since your brief was written, so main now has a home page, lib/site.ts, client · role captions on every card, and a contact form. Before you start, re-read lib/projects.ts, lib/site.ts, app/page.tsx, app/editing/page.tsx and components/portfolio/project-card.tsx. Then create site/p2-political-ads from the current main. In addition to the brief:
+A. Every ad needs `roles` set (and `client` per the intake), because cards now show "Client · Role" under the title.
+B. P3 deliberately kept political work off the site until the ads exist. Now that they do:
+   - Editing H1 in app/editing/page.tsx: "Video Editor: Documentary, Commercial & Social" → "Video Editor: Documentary, Commercial & Political".
+   - Home "Video Editing" tile blurb in app/page.tsx: "Documentary, corporate, advertising and social spots, cut for pace and message." → "Documentary, corporate, advertising, social and political spots, cut for pace and message."
+   - lib/site.ts `projectTypes`: add "Political" before "Other" (the form and the /api/email schema both read this list; confirm a "Political" submission validates, without sending a real email).
+   - Do NOT add candidates or campaigns to `selectedClients` unless the intake explicitly says to.
+C. The brief's hero-copy step 8 still applies; that sentence is unchanged on main.
+```
+
 ### P3 — Positioning & conversion
+
+> **Status: done, merged to main 2026-11-29.** The prompt actually run was a revised version given in the director chat (Step 0 owner Q&A, no political mentions until P2). The original is kept below for reference.
 
 **Model:** Opus 5.5 · **Effort:** high · **New session:** yes · **Branch:** `site/p3-positioning` · **Requires:** P1 (and ideally P2) merged; section 3 copy deck approved/edited by you; your LinkedIn/Vimeo/Instagram URLs
 
@@ -299,7 +314,9 @@ WORK (branch site/p5-performance from main):
 4. Social cards: replace the per-card <video preload="metadata"> still-frame trick with poster JPGs extracted with ffmpeg. If Vimeo links were provided above, switch those four items to Vimeo embeds and delete the full-length MP4s from public/videos/social; if not, keep the MP4s but make sure nothing downloads them until the modal opens.
 5. Hover previews: keep them, but preload="none" and only attach the src on hover/focus (desktop). Don't load them at all on touch devices.
 6. JS payload: since P1, every page's client bundle includes all of lib/projects.ts (~+18 kB first-load JS on /animation, /editing, /storyboards). Have each server page.tsx resolve its own sections and pass only those projects as props to its client component, so the full data file stays server-side.
-7. Re-measure with the same method as step 1.
+7. Modal videos: add autoplay=1 to the Vimeo embed URL used by MediaModal (the click that opens it is the user gesture), so videos start without a second click.
+8. Reel poster: public/portfolio/thumbs/reel.jpg (used by the home hero) is Vimeo's default thumbnail, a mostly black "Motion Graphics" title card. Replace it with a vivid, representative frame. Ask the owner for the reel's master file path and pull a frame with ffmpeg, or ask them to pick a timestamp. Reuse the same poster for the About and Animation reel facades in step 3.
+9. Re-measure with the same method as step 1.
 
 DONE WHEN: pnpm build and tsc pass; pages look identical at 375/768/1280px; before/after numbers are in the report; no visual regressions in the modal at full size (storyboard pages must stay sharp enough to read). Commit on site/p5-performance; do not push or merge. Do not rewrite git history to remove old large files; mention the option in your report instead.
 
@@ -311,8 +328,10 @@ Finish with the Builder Report (format in section 2 of the doc), plus a before/a
 ## 6. Owner tasks (no builder needed)
 
 - [ ] Fill in section 4 (political ads) and decide on naming candidates.
-- [ ] Before P3: give clients for Surface Pro (Microsoft or via an agency?), Women's Fit Collection, Innovation, Walker Bot and Holiday Card, or say "leave blank".
-- [ ] Edit/approve section 3 copy; confirm which clients you may name and fill the [brackets].
+- [x] Clients for the five blank projects (done in P3; Microsoft kept, American Tower added to the strip).
+- [x] Approve section 3 copy and fill the [brackets] (done in P3).
+- [ ] Check RESEND_API_KEY is set in Vercel → Settings → Environment Variables, then send a test through the live form.
+- [ ] Add the business phone line to lib/site.ts once it exists.
 - [ ] Collect 2–3 real testimonials (LinkedIn recommendations, past client emails, with permission).
 - [x] Confirm production domain and hosting provider: willsamatis.com, Vercel.
 - [ ] Optional: upload the 4 social videos to Vimeo (unlisted) for P5.
