@@ -17,6 +17,10 @@ const nextConfig = {
       { source: "/home", destination: "/", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/contact", destination: "/about#contact", permanent: true },
+      { source: "/storyboards.html", destination: "/storyboards", permanent: true },
+      { source: "/animation.html", destination: "/animation", permanent: true },
+      { source: "/fx.html", destination: "/animation", permanent: true },
+      { source: "/illustration.html", destination: "/storyboards", permanent: true },
     ]
   },
 }
