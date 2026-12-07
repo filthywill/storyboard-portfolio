@@ -31,6 +31,7 @@ export function pageMetadata(path: SeoPath): Metadata {
 
 const PERSON_ID = `${siteUrl}/#person`
 const SERVICE_ID = `${siteUrl}/#service`
+const WEBSITE_ID = `${siteUrl}/#website`
 
 const postalAddress = {
   "@type": "PostalAddress",
@@ -39,11 +40,23 @@ const postalAddress = {
   addressCountry: address.country,
 }
 
-/** Home page: who he is (Person) and what he sells (ProfessionalService), linked by @id. */
+/**
+ * Home page: the site itself (WebSite, which Google reads for the site name shown in results),
+ * who he is (Person) and what he sells (ProfessionalService), linked by @id.
+ */
 export function homeJsonLd() {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: site.name,
+        alternateName: ["Samatis", "samatis.com"],
+        url: absoluteUrl("/"),
+        inLanguage: "en-US",
+        publisher: { "@id": PERSON_ID },
+      },
       {
         "@type": "Person",
         "@id": PERSON_ID,
